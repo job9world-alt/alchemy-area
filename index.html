@@ -185,6 +185,48 @@ textarea:focus{border-color:var(--gold)}
 .chips span{padding:6px 11px;border-radius:20px;background:#e9c27c22;color:var(--gold2);font:600 12px Manrope}
 .priv{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mute);margin-top:10px}
 .empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.hoSeg{display:inline-flex}
+.mhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px}
+.mhead h3{flex:1;font:300 italic 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
+.mnav{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);color:var(--cream);font-size:20px;line-height:1}
+.msum{font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.mfilt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.mfilt button{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:20px;border:1px solid var(--line);font:600 12px Manrope;color:var(--sand);transition:opacity .2s}
+.mfilt button[aria-pressed=false]{opacity:.4;text-decoration:line-through}
+.mdot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none;background:var(--c)}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mgrid .dow{font:600 10px Manrope;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center;padding:2px 0 4px}
+.mc{position:relative;min-height:62px;padding:6px 5px 5px;border-radius:11px;background:var(--ink2);border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:2px;overflow:hidden;color:var(--cream);transition:background .2s,border-color .2s}
+.mc b{font:300 italic 20px/1 'Cormorant Garamond',Georgia,serif}
+.mc small{font:600 9.5px/1.2 Manrope;color:var(--gold2);white-space:nowrap}
+.mc .dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+.mc .lab{display:none}
+.mc.out{opacity:.32}
+.mc.today{border-color:#e9c27c99}
+.mc.today b{color:var(--gold2)}
+.mc.off{background:repeating-linear-gradient(135deg,var(--ink2) 0 6px,#f3eadc0a 6px 12px)}
+.mc.off small{color:var(--mute)}
+.mc[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.mc[aria-pressed=true] b{color:var(--ink)}
+.mc[aria-pressed=true] small{color:#8a6420}
+@media(min-width:760px){.mgrid{gap:6px}.mc{min-height:98px;padding:8px 8px 7px;gap:3px}.mc b{font-size:22px}.mc small{font-size:10.5px}.mc .dots{display:none}.mc .lab{display:block;font:600 10.5px/1.3 Manrope;color:var(--sand);border-left:3px solid var(--c);padding-left:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc[aria-pressed=true] .lab{color:var(--ink)}}
+.mday{margin-top:18px;scroll-margin-top:120px}
+.mdh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mdh h3{flex:1;font:300 italic 26px/1.1 'Cormorant Garamond',Georgia,serif;margin:0}
+.evi{width:100%;text-align:left;color:inherit}
+.evi .t small,.cls .t small{display:block;font:600 11px Manrope;color:var(--mute);margin-top:3px;font-style:normal}
+.flab{font:600 10.5px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 0 0}
+.cd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
+.chips .addty{border-style:dashed;color:var(--gold2)}
+.evrow{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.evrow .field:first-child{grid-column:1/-1}
+.evrow .field{margin:12px 0 0;min-width:0}
+.evrow input{min-width:0}
+input[type=date],input[type=time]{color-scheme:dark;min-height:47px}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sw button{width:34px;height:34px;border-radius:50%;background:var(--c);border:3px solid var(--ink2);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--cream)}
+.sheet{max-height:calc(100vh - 32px);overflow-y:auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -332,9 +374,13 @@ textarea:focus{border-color:var(--gold)}
 <div class="pane" id="p-ho" hidden>
 <h1 data-t="ho.h"></h1>
 <p class="lead" data-t="ho.p"></p>
+<div class="seg hoSeg" id="hoSeg" style="margin-top:16px"><button data-hov="w" aria-pressed="true" data-t="ho.wk"></button><button data-hov="m" aria-pressed="false" data-t="ho.mo"></button></div>
+<div id="hoW">
 <div class="days" id="adays" style="margin-top:18px"></div>
 <div class="list" id="aList" style="margin-top:10px"></div>
 <div style="margin-top:12px"><button class="btn ghost sm" id="addCls" data-t="ho.add"></button></div>
+</div>
+<div id="hoM" hidden></div>
 </div>
 </section>
 <p class="note"><span id="note"></span> <button class="btn ghost sm" style="margin-left:6px" id="reset" data-t="reset"></button></p>
@@ -372,7 +418,7 @@ ca:{tag:'Exemple · dades inventades','m.cli':'Vista clienta','m.adm':'Vista est
 'a.who':'Alchemy · estudi','a.h':'Bon dia.','a.p':'Tot el que passa avui a l’estudi, d’un cop d’ull.','a.k1':'Classes avui','a.k2':'Reserves avui','a.k3':'Places lliures','a.k4':'Cobraments pendents','a.today':'Classes d’avui','a.mark':'Marca qui ha vingut','a.came':'Han vingut',
 'cl.h':'Les teves clientes.','cl.s':'Cerca per nom…','cl.all':'Totes','cl.ok':'Al dia','cl.pend':'Pendent','cl.since':'Sòcia des de',
 'co.h':'Cobraments.','co.p':'Qui ha pagat aquest mes i qui encara no.','co.paid':'Pagat','co.pend':'Pendent','co.mark':'Marcar com a pagat','co.remind':'Enviar recordatori','co.marked':'Marcat com a pagat.','co.sent':'Recordatori enviat (exemple).',
-'ho.h':'Horari de la setmana.','ho.p':'Afegeix o treu classes i surten soles a la web i a l’àrea de clientes.','ho.add':'+ Afegir classe','ho.added':'Classe afegida a l’horari (exemple).','ho.del':'Treure','ho.deleted':'Classe treta de l’horari (exemple).',
+'ho.h':'Horari i agenda.','ho.p':'Setmana: afegeix o treu classes i surten soles a l’àrea de clientes. Mes: tot el que passa a l’estudi, amb reunions, torns de l’equip i el que vulguis.','ho.add':'+ Afegir classe','ho.added':'Classe afegida a l’horari (exemple).','ho.del':'Treure','ho.deleted':'Classe treta de l’horari (exemple).','ho.wk':'Setmana','ho.mo':'Mes','ag.cls':'Classes','ag.cl':'cl.','ag.add':'+ Afegir','ag.addT':'Afegir a l’agenda','ag.editT':'Editar','ag.ty':'Tipus','ag.newTy':'+ Nou tipus','ag.ti':'Què és','ag.tiP':'Ex.: reunió amb el proveïdor','ag.who':'Amb qui o qui ho fa','ag.whoP':'Ex.: Núria, la gestoria, Marta R.…','ag.day':'Dia','ag.from':'Des de','ag.to':'Fins a','ag.once':'Només aquest dia','ag.week':'Cada setmana','ag.save':'Desar','ag.del':'Esborrar','ag.saved':'Desat a l’agenda.','ag.deleted':'Esborrat de l’agenda.','ag.closed':'Estudi tancat: aquest dia no hi ha classes.','ag.none':'Res programat aquest dia.','ag.allday':'Tot el dia','ag.weekly':'cada setmana','ag.yearly':'cada any','ag.sum':'Aquest mes: {c} classes i {e} coses a l’agenda.','ag.hint':'Toca un dia per veure’l o afegir-hi coses.','ag.places':'places','ag.offd':'Tancat','ag.tyT':'Nou tipus d’activitat','ag.tyP':'Crea els teus propis tipus (formació, sessió de fotos, proveïdors…) i fes-los servir sempre que vulguis.','ag.tyN':'Nom','ag.tyNP':'Ex.: Formació','ag.tyC':'Color','ag.tyMake':'Crear tipus','ag.tyOk':'Tipus creat.',
 note:'<b>Exemple per ensenyar.</b> Les dades són inventades i no està connectat a res. Els preus, les classes i l’horari són els de la vostra web. Els canvis que facis es queden guardats en aquest aparell.',reset:'Tornar a començar',
 'a.todo':'Per fer avui','a.log':'El que ha passat','a.all':'Veure tot el registre','td.pay':'cobraments pendents','td.payS':'Toca per veure qui falta','td.full':'classes plenes avui','td.fullS':'No queden places','td.att':'classes per passar llista','td.attS':'Marca qui ha vingut','td.ok':'Tot al dia','td.okS':'No tens res pendent',
 'rg.h':'Registre.','rg.p':'Tot el que passa queda apuntat: reserves, cancel·lacions, assistència, cobraments i canvis d’horari.',
@@ -385,7 +431,7 @@ note:'<b>Exemple per ensenyar.</b> Les dades són inventades i no està connecta
 'hs.k':'Salut, objectius i preferències','hs.h':'Explica’ns com estàs.','hs.pref':'Les teves preferències','hs.inj':'Lesions o molèsties','hs.injP':'Ex.: molèstia al genoll dret, operació d’esquena fa 2 anys…','hs.goal':'Què vols millorar? (pots triar-ne més d’una)','hs.more':'Alguna cosa més que hàgim de saber?','hs.moreP':'Ex.: prefereixo la mateixa instructora, avisa’m per WhatsApp…',pf:['Matins','Migdies','Tardes','Reformer','Movement','Ioga','Força','Classes tranquil·les','Classes intenses','Avisos per WhatsApp'],'fi.pref':'Prefereix','hs.priv':'Només ho veu l’equip d’Alchemy, per adaptar-te les classes.','hs.saved':'Dades desades. L’estudi ja ho pot veure a la teva fitxa.',
 'fi.told':'El que ens ha explicat','fi.inj':'Lesions o molèsties','fi.goals':'Vol millorar','fi.more':'Altres','fi.notold':'Encara no ha omplert aquesta part.',
 gl:['Flexibilitat','Força','Postura','Mal d’esquena','Equilibri','Estrès i relaxació','Tornar després d’una lesió','Embaràs o postpart'],
-lg:{rq:'{w} ha demanat: {p}',rqok:'Sol·licitud de {w} confirmada: {p}',rqno:'Sol·licitud de {w} rebutjada',prof:'{w} ha actualitzat les seves lesions, objectius i preferències',bs:'Nova valoració de Body Score per a {w}: {p}',mpau:'Membresia de {w} pausada',mact:'Membresia de {w} reactivada',mbaja:'{w} s’ha donat de baixa',mchg:'Membresia de {w} canviada a {p}',res:'{w} ha reservat {c} · {d} {h}',can:'{w} ha cancel·lat {c} · {d} {h}',pay:'{w} · cobrament de {p} marcat com a pagat',rem:'Recordatori de pagament enviat a {w}',att:'{w} ha vingut a {c} de les {h}',add:'Classe afegida: {c} · {d} {h}',del:'Classe treta: {c} · {d} {h}',note:'Nota actualitzada a la fitxa de {w}',reg:'{w} s’ha registrat com a clienta'}},
+lg:{ev:'Afegit a l’agenda: {p}',evu:'Agenda actualitzada: {p}',evd:'Esborrat de l’agenda: {p}',ety:'Nou tipus d’activitat: {p}',rq:'{w} ha demanat: {p}',rqok:'Sol·licitud de {w} confirmada: {p}',rqno:'Sol·licitud de {w} rebutjada',prof:'{w} ha actualitzat les seves lesions, objectius i preferències',bs:'Nova valoració de Body Score per a {w}: {p}',mpau:'Membresia de {w} pausada',mact:'Membresia de {w} reactivada',mbaja:'{w} s’ha donat de baixa',mchg:'Membresia de {w} canviada a {p}',res:'{w} ha reservat {c} · {d} {h}',can:'{w} ha cancel·lat {c} · {d} {h}',pay:'{w} · cobrament de {p} marcat com a pagat',rem:'Recordatori de pagament enviat a {w}',att:'{w} ha vingut a {c} de les {h}',add:'Classe afegida: {c} · {d} {h}',del:'Classe treta: {c} · {d} {h}',note:'Nota actualitzada a la fitxa de {w}',reg:'{w} s’ha registrat com a clienta'}},
 es:{tag:'Ejemplo · datos inventados','m.cli':'Vista clienta','m.adm':'Vista estudio',
 'l.h':'Respira y entra.','l.p':'Entra para reservar, ver tus facturas y tu Body Score.','l.mail':'Correo electrónico','l.pass':'Contraseña','l.go':'Entrar','l.forgot':'¿Has olvidado la contraseña?','l.no':'¿Aún no tienes cuenta?','l.reg':'Regístrate aquí',
 'c.hi':'Hola,','c.sub':'Aquí tienes tus clases, tu membresía y cómo avanzas.','c.next':'Tu próxima clase','c.none':'No tienes ninguna clase reservada.','c.mem':'Tu membresía','c.mes':'mes','c.memT':'3 clases por semana','c.memD':'Hasta 2 Reformer a la semana','c.week':'Clases reservadas esta semana','c.quick':'Accesos rápidos','c.q1':'Reserva una clase','c.q2':'Ahora tienes','c.q3':'Descárgalas','c.cancel':'Cancelar','c.cantC':'Ya no se puede cancelar (menos de 12 h)',
@@ -397,7 +443,7 @@ es:{tag:'Ejemplo · datos inventados','m.cli':'Vista clienta','m.adm':'Vista est
 'a.who':'Alchemy · estudio','a.h':'Buenos días.','a.p':'Todo lo que pasa hoy en el estudio, de un vistazo.','a.k1':'Clases hoy','a.k2':'Reservas hoy','a.k3':'Plazas libres','a.k4':'Cobros pendientes','a.today':'Clases de hoy','a.mark':'Marca quién ha venido','a.came':'Han venido',
 'cl.h':'Tus clientas.','cl.s':'Busca por nombre…','cl.all':'Todas','cl.ok':'Al día','cl.pend':'Pendiente','cl.since':'Socia desde',
 'co.h':'Cobros.','co.p':'Quién ha pagado este mes y quién todavía no.','co.paid':'Pagado','co.pend':'Pendiente','co.mark':'Marcar como pagado','co.remind':'Enviar recordatorio','co.marked':'Marcado como pagado.','co.sent':'Recordatorio enviado (ejemplo).',
-'ho.h':'Horario de la semana.','ho.p':'Añade o quita clases y salen solas en la web y en el área de clientas.','ho.add':'+ Añadir clase','ho.added':'Clase añadida al horario (ejemplo).','ho.del':'Quitar','ho.deleted':'Clase quitada del horario (ejemplo).',
+'ho.h':'Horario y agenda.','ho.p':'Semana: añade o quita clases y salen solas en el área de clientas. Mes: todo lo que pasa en el estudio, con reuniones, turnos del equipo y lo que quieras.','ho.add':'+ Añadir clase','ho.added':'Clase añadida al horario (ejemplo).','ho.del':'Quitar','ho.deleted':'Clase quitada del horario (ejemplo).','ho.wk':'Semana','ho.mo':'Mes','ag.cls':'Clases','ag.cl':'cl.','ag.add':'+ Añadir','ag.addT':'Añadir a la agenda','ag.editT':'Editar','ag.ty':'Tipo','ag.newTy':'+ Nuevo tipo','ag.ti':'Qué es','ag.tiP':'Ej.: reunión con el proveedor','ag.who':'Con quién o quién lo hace','ag.whoP':'Ej.: Núria, la gestoría, Marta R.…','ag.day':'Día','ag.from':'Desde','ag.to':'Hasta','ag.once':'Solo este día','ag.week':'Cada semana','ag.save':'Guardar','ag.del':'Borrar','ag.saved':'Guardado en la agenda.','ag.deleted':'Borrado de la agenda.','ag.closed':'Estudio cerrado: este día no hay clases.','ag.none':'Nada programado este día.','ag.allday':'Todo el día','ag.weekly':'cada semana','ag.yearly':'cada año','ag.sum':'Este mes: {c} clases y {e} cosas en la agenda.','ag.hint':'Toca un día para verlo o añadir cosas.','ag.places':'plazas','ag.offd':'Cerrado','ag.tyT':'Nuevo tipo de actividad','ag.tyP':'Crea tus propios tipos (formación, sesión de fotos, proveedores…) y úsalos siempre que quieras.','ag.tyN':'Nombre','ag.tyNP':'Ej.: Formación','ag.tyC':'Color','ag.tyMake':'Crear tipo','ag.tyOk':'Tipo creado.',
 note:'<b>Ejemplo para enseñar.</b> Los datos son inventados y no está conectado a nada. Los precios, las clases y el horario son los de vuestra web. Los cambios que hagas se quedan guardados en este aparato.',reset:'Volver a empezar',
 'a.todo':'Para hacer hoy','a.log':'Lo que ha pasado','a.all':'Ver todo el registro','td.pay':'cobros pendientes','td.payS':'Toca para ver quién falta','td.full':'clases llenas hoy','td.fullS':'No quedan plazas','td.att':'clases para pasar lista','td.attS':'Marca quién ha venido','td.ok':'Todo al día','td.okS':'No tienes nada pendiente',
 'rg.h':'Registro.','rg.p':'Todo lo que pasa queda apuntado: reservas, cancelaciones, asistencia, cobros y cambios de horario.',
@@ -410,7 +456,7 @@ note:'<b>Ejemplo para enseñar.</b> Los datos son inventados y no está conectad
 'hs.k':'Salud, objetivos y preferencias','hs.h':'Cuéntanos cómo estás.','hs.pref':'Tus preferencias','hs.inj':'Lesiones o molestias','hs.injP':'Ej.: molestia en la rodilla derecha, operación de espalda hace 2 años…','hs.goal':'¿Qué quieres mejorar? (puedes elegir varias)','hs.more':'¿Algo más que debamos saber?','hs.moreP':'Ej.: prefiero la misma instructora, avísame por WhatsApp…',pf:['Mañanas','Mediodías','Tardes','Reformer','Movement','Yoga','Fuerza','Clases tranquilas','Clases intensas','Avisos por WhatsApp'],'fi.pref':'Prefiere','hs.priv':'Solo lo ve el equipo de Alchemy, para adaptarte las clases.','hs.saved':'Datos guardados. El estudio ya lo puede ver en tu ficha.',
 'fi.told':'Lo que nos ha contado','fi.inj':'Lesiones o molestias','fi.goals':'Quiere mejorar','fi.more':'Otros','fi.notold':'Todavía no ha rellenado esta parte.',
 gl:['Flexibilidad','Fuerza','Postura','Dolor de espalda','Equilibrio','Estrés y relajación','Volver tras una lesión','Embarazo o posparto'],
-lg:{rq:'{w} ha pedido: {p}',rqok:'Solicitud de {w} confirmada: {p}',rqno:'Solicitud de {w} rechazada',prof:'{w} ha actualizado sus lesiones, objetivos y preferencias',bs:'Nueva valoración de Body Score para {w}: {p}',mpau:'Membresía de {w} pausada',mact:'Membresía de {w} reactivada',mbaja:'{w} se ha dado de baja',mchg:'Membresía de {w} cambiada a {p}',res:'{w} ha reservado {c} · {d} {h}',can:'{w} ha cancelado {c} · {d} {h}',pay:'{w} · cobro de {p} marcado como pagado',rem:'Recordatorio de pago enviado a {w}',att:'{w} ha venido a {c} de las {h}',add:'Clase añadida: {c} · {d} {h}',del:'Clase quitada: {c} · {d} {h}',note:'Nota actualizada en la ficha de {w}',reg:'{w} se ha registrado como clienta'}}};
+lg:{ev:'Añadido a la agenda: {p}',evu:'Agenda actualizada: {p}',evd:'Borrado de la agenda: {p}',ety:'Nuevo tipo de actividad: {p}',rq:'{w} ha pedido: {p}',rqok:'Solicitud de {w} confirmada: {p}',rqno:'Solicitud de {w} rechazada',prof:'{w} ha actualizado sus lesiones, objetivos y preferencias',bs:'Nueva valoración de Body Score para {w}: {p}',mpau:'Membresía de {w} pausada',mact:'Membresía de {w} reactivada',mbaja:'{w} se ha dado de baja',mchg:'Membresía de {w} cambiada a {p}',res:'{w} ha reservado {c} · {d} {h}',can:'{w} ha cancelado {c} · {d} {h}',pay:'{w} · cobro de {p} marcado como pagado',rem:'Recordatorio de pago enviado a {w}',att:'{w} ha venido a {c} de las {h}',add:'Clase añadida: {c} · {d} {h}',del:'Clase quitada: {c} · {d} {h}',note:'Nota actualizada en la ficha de {w}',reg:'{w} se ha registrado como clienta'}}};
 var DAYS={ca:['Dl','Dt','Dc','Dj','Dv'],es:['Lu','Ma','Mi','Ju','Vi']},DAYL={ca:['dilluns','dimarts','dimecres','dijous','divendres'],es:['lunes','martes','miércoles','jueves','viernes']};
 var DNUM=[30,1,2,3,4];
 var CL={foundation:['Foundation','ref',50,4],essence:['Essence','ref',50,4],flow:['Flow','ref',50,4],evolve:['Evolve','ref',50,4],aria:['Aria','mov',45,4],ignite:['Ignite','str',45,4],tabata:['Circuit Tabata','str',50,8],aqua:['Aqua','yoga',60,4],terra:['Terra','barre',50,4]};
@@ -432,7 +478,7 @@ $$('[data-t]').forEach(function(e){e.innerHTML=t(e.dataset.t)});
 $$('[data-ph]').forEach(function(e){e.placeholder=t(e.dataset.ph)});
 $$('#lng button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
 $('#note').innerHTML=t('note');
-renderProf();renderNext();renderDays();renderCls();renderMine();renderDone();renderAreas();renderFac();renderAdm();renderCli();renderPay();renderADays();renderAList();renderLog();if(cur){renderFi();selPrice()}
+renderProf();renderNext();renderDays();renderCls();renderMine();renderDone();renderAreas();renderFac();renderAdm();renderCli();renderPay();renderADays();renderAList();renderMonth();renderLog();if(cur){renderFi();selPrice()}
 }
 function cls(id){var c=CL[id];return {name:c[0],g:c[1],dur:c[2],cap:c[3]}}
 function key2(k){for(var d=0;d<SCH.length;d++)for(var j=0;j<SCH[d].length;j++)if(SCH[d][j][2]===k)return {d:d,j:j,slot:SCH[d][j]};return null}
@@ -498,9 +544,26 @@ LOG[0].v.d=0;
 function lg(k,v,c){LOG.unshift({ts:hm(),k:k,v:v,c:c||'#e9c27c'});save()}
 function fmt(e){var tp=(T[L].lg||T.es.lg)[e.k]||'',v=e.v;return tp.replace('{w}',v.w||'').replace('{c}',v.c||'').replace('{d}',v.d!=null?DAYL[L][v.d]:'').replace('{h}',v.h||'').replace('{p}',v.p||'')}
 function logHTML(a){return a.map(function(e){return '<div style="--c:'+e.c+'"><time>'+e.ts+'</time>'+fmt(e)+'</div>'}).join('')}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pd(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function wd(d){return (d.getDay()+6)%7}
+var ETY={reu:{ca:'Reunió',es:'Reunión',c:'#8fb8c9'},eq:{ca:'Torn de l’equip',es:'Turno del equipo',c:'#9fbf8f'},ind:{ca:'Sessió individual',es:'Sesión individual',c:'#d9a3b8'},ref:{ca:'Reforma o manteniment',es:'Reforma o mantenimiento',c:'#e08a5a'},off:{ca:'Festiu o tancat',es:'Festivo o cerrado',c:'#8f7f6b',off:1}};
+var EVT=(function(){var t0=new Date();t0.setHours(0,0,0,0);var mon=new Date(t0);mon.setDate(t0.getDate()-wd(t0));var i=0,y=t0.getFullYear();
+function at(b,n){var d=new Date(b);d.setDate(d.getDate()+n);return ymd(d)}
+function E(d,h,e,ty,ti,who,rep){return {id:'e'+(i++),d:d,h:h,e:e,ty:ty,ti:ti,who:who||'',rep:rep||''}}
+function H(md,ca,es){return E(y+'-'+md,'','','off',{ca:ca,es:es},'','y')}
+return [E(at(mon,0),'07:00','13:00','eq',{ca:'Torn de matí',es:'Turno de mañana'},'Núria (instructora)','w'),
+E(at(mon,1),'16:00','21:00','eq',{ca:'Torn de tarda',es:'Turno de tarde'},'Anna (instructora)','w'),
+E(at(mon,2),'09:00','14:00','eq',{ca:'Recepció',es:'Recepción'},'Carla','w'),
+E(at(t0,1),'11:00','12:00','ind',{ca:'Sessió privada de Reformer',es:'Sesión privada de Reformer'},'Marta R.'),
+E(at(t0,2),'13:30','14:30','reu',{ca:'Reunió amb la gestoria',es:'Reunión con la gestoría'},'Gestoria Puig'),
+E(at(t0,8),'18:00','19:00','ind',{ca:'Sessió individual · espatlla',es:'Sesión individual · hombro'},'Elena F.'),
+E(at(t0,13),'10:00','12:00','ref',{ca:'Revisió dels Reformers',es:'Revisión de los Reformers'},{ca:'Servei tècnic',es:'Servicio técnico'}),
+E(at(t0,20),'14:00','15:00','reu',{ca:'Reunió d’equip',es:'Reunión de equipo'},{ca:'Tot l’equip',es:'Todo el equipo'}),
+H('01-01','Cap d’Any','Año Nuevo'),H('01-06','Reis','Reyes'),H('05-01','Festa del Treball','Día del Trabajo'),H('06-24','Sant Joan','San Juan'),H('09-11','Diada de Catalunya','Diada de Cataluña'),H('12-08','La Immaculada','La Inmaculada'),H('12-25','Nadal','Navidad'),H('12-26','Sant Esteve','San Esteban')]})();
 var KEY='al-demo-v6';
-function save(){store.set(KEY,JSON.stringify({SCH:SCH,occ:occ,mine:mine,CLI:CLI,att:att,LOG:LOG,NOTES:NOTES,UID:UID,BSH:BSH,PROF:PROF,REQ:REQ}))}
-(function load(){var r=store.get(KEY);if(!r)return;try{var o=JSON.parse(r);SCH=o.SCH;occ=o.occ;mine=o.mine;CLI=o.CLI;att=o.att;LOG=o.LOG;NOTES=o.NOTES;UID=o.UID;BSH=o.BSH||{};if(o.PROF)PROF=o.PROF;if(o.REQ)REQ=o.REQ}catch(e){}})();
+function save(){store.set(KEY,JSON.stringify({SCH:SCH,occ:occ,mine:mine,CLI:CLI,att:att,LOG:LOG,NOTES:NOTES,UID:UID,BSH:BSH,PROF:PROF,REQ:REQ,EVT:EVT,ETY:ETY}))}
+(function load(){var r=store.get(KEY);if(!r)return;try{var o=JSON.parse(r);SCH=o.SCH;occ=o.occ;mine=o.mine;CLI=o.CLI;att=o.att;LOG=o.LOG;NOTES=o.NOTES;UID=o.UID;BSH=o.BSH||{};if(o.PROF)PROF=o.PROF;if(o.REQ)REQ=o.REQ;if(o.EVT)EVT=o.EVT;if(o.ETY)ETY=o.ETY}catch(e){}})();
 function renderAdm(){
 var d=SCH[TODAY],res=0,free=0;d.forEach(function(s){var o=occ[s[2]];res+=o.n;free+=o.cap-o.n});
 renderTodo();$('#kCls').textContent=d.length;$('#kRes').textContent=res;$('#kFree').textContent=free;$('#kPend').textContent=CLI.filter(function(c){return !c[3]&&c[5]==='act'}).length;
@@ -640,6 +703,80 @@ document.addEventListener('change',function(e){if(e.target.id==='selT'||e.target
 document.addEventListener('input',function(e){var i=e.target.dataset&&e.target.dataset.bsa;if(i!==undefined)$('#bsv'+i).textContent=e.target.value});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'){var fi=e.target.closest&&e.target.closest('[data-fi]');if(fi){cur=CLI[+fi.dataset.fi];renderFi();pane('fi')}}});
 $('#q').addEventListener('input',renderCli);
+/* ---- agenda mensual ---- */
+var MDOW={ca:['Dl','Dt','Dc','Dj','Dv','Ds','Dg'],es:['L','M','X','J','V','S','D']};
+var SW=['#e9c27c','#8fb8c9','#9fbf8f','#d9a3b8','#e08a5a','#b9a2e0','#f0d78c','#7fc4b0'];
+var NOW=new Date();NOW.setHours(0,0,0,0);
+var MY={y:NOW.getFullYear(),m:NOW.getMonth()},MSEL=ymd(NOW),MHID={},HOV='w',EDR=null,EREP='',DRAFT=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tx(x){return x==null?'':typeof x==='string'?x:(x[L]||x.es||'')}
+function tyN(k){var y=ETY[k];return y?(y.n||y[L]||y.es):''}
+function tyC(k){return (ETY[k]||{}).c||'#c9a36a'}
+function occurs(ev,ds){if(ev.rep==='y')return ev.d.slice(5)===ds.slice(5);if(ev.rep==='w')return ds>=ev.d&&wd(pd(ds))===wd(pd(ev.d));return ev.d===ds}
+function evOn(ds){return EVT.filter(function(e){return ETY[e.ty]&&occurs(e,ds)}).sort(function(a,b){return (a.h||'')<(b.h||'')?-1:(a.h||'')>(b.h||'')?1:0})}
+function isOff(ds){return evOn(ds).some(function(e){return ETY[e.ty].off})}
+function evDay(ds){var a=evOn(ds);return a.some(function(e){return ETY[e.ty].off})?a.filter(function(e){return e.rep!=='w'||ETY[e.ty].off}):a}
+function clsOn(ds){var w=wd(pd(ds));return w<5&&!isOff(ds)?SCH[w]:[]}
+function fmtD(ds,o){try{return new Intl.DateTimeFormat(L==='ca'?'ca-ES':'es-ES',o).format(pd(ds))}catch(e){return ds}}
+function cap1(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function renderMonth(){var el=$('#hoM');if(!el)return;
+$$('#hoSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.hov===HOV)});
+$('#hoW').hidden=HOV!=='w';el.hidden=HOV!=='m';
+var first=new Date(MY.y,MY.m,1),start=new Date(first);start.setDate(1-wd(first));
+var nd=new Date(MY.y,MY.m+1,0).getDate(),cells=Math.ceil((wd(first)+nd)/7)*7,tc=0,te=0,today=ymd(NOW);
+var g=MDOW[L].map(function(d){return '<span class="dow">'+d+'</span>'}).join('');
+for(var i=0;i<cells;i++){var d=new Date(start);d.setDate(start.getDate()+i);var ds=ymd(d),inM=d.getMonth()===MY.m,all=evDay(ds),off=isOff(ds),ev=all.filter(function(e){return !MHID[e.ty]&&!ETY[e.ty].off}),cl=MHID.cls?[]:clsOn(ds);
+if(inM){tc+=clsOn(ds).length;te+=all.filter(function(e){return !ETY[e.ty].off}).length}
+g+='<button class="mc'+(inM?'':' out')+(ds===today?' today':'')+(off?' off':'')+'" data-md="'+ds+'" aria-pressed="'+(ds===MSEL)+'" aria-label="'+esc(fmtD(ds,{weekday:'long',day:'numeric',month:'long'}))+'"><b>'+d.getDate()+'</b>'+(off?'<small>'+t('ag.offd')+'</small>':cl.length?'<small>'+cl.length+' '+t('ag.cl')+'</small>':'')+
+'<span class="dots">'+ev.slice(0,4).map(function(e){return '<i class="mdot" style="--c:'+tyC(e.ty)+'"></i>'}).join('')+'</span>'+
+ev.slice(0,2).map(function(e){return '<span class="lab" style="--c:'+tyC(e.ty)+'">'+(e.h?e.h+' ':'')+esc(tx(e.ti)||tyN(e.ty))+'</span>'}).join('')+'</button>'}
+var f='<button data-mf="cls" aria-pressed="'+!MHID.cls+'"><i class="mdot" style="--c:var(--gold2)"></i>'+t('ag.cls')+'</button>'+Object.keys(ETY).map(function(k){return '<button data-mf="'+k+'" aria-pressed="'+!MHID[k]+'"><i class="mdot" style="--c:'+tyC(k)+'"></i>'+esc(tyN(k))+'</button>'}).join('');
+el.innerHTML='<div class="mhead"><button class="mnav" data-mnav="-1" aria-label="-1">‹</button><h3>'+cap1(fmtD(ymd(first),{month:'long',year:'numeric'}))+'</h3><button class="mnav" data-mnav="1" aria-label="+1">›</button></div>'+
+'<p class="msum">'+t('ag.sum').replace('{c}',tc).replace('{e}',te)+' '+t('ag.hint')+'</p>'+
+'<div class="mfilt">'+f+'</div><div class="mgrid">'+g+'</div><div class="mday" id="mday"></div>'+
+'<div style="margin-top:12px"><button class="btn ghost sm" data-newty="1">'+t('ag.newTy')+'</button></div>';
+renderMDay()}
+function renderMDay(){var ds=MSEL,el=$('#mday');if(!el)return;var off=isOff(ds),ev=evDay(ds).filter(function(e){return !MHID[e.ty]}),cl=MHID.cls?[]:clsOn(ds),it=[];
+cl.forEach(function(s){it.push({h:s[0],c:s})});ev.forEach(function(e){it.push({h:e.h||'',e:e})});
+it.sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0});
+var h='<div class="mdh"><h3>'+cap1(fmtD(ds,{weekday:'long',day:'numeric',month:'long'}))+'</h3><button class="btn sm" data-evnew="'+ds+'">'+t('ag.add')+'</button></div>';
+if(off)h+='<p class="msum" style="color:var(--sand)">'+t('ag.closed')+'</p>';
+h+='<div class="list">'+(it.map(function(x){if(x.c){var c=cls(x.c[1]);return '<div class="li cls"><div class="t">'+x.h+'</div><div><div class="row" style="gap:8px"><span class="dot" style="background:'+HCOL[c.g]+'"></span><span class="n">'+c.name+'</span></div><div class="d">'+GN[L][c.g]+' · '+c.dur+' min · '+c.cap+' '+t('ag.places')+'</div></div><span></span></div>'}
+var e=x.e,sub=[esc(tyN(e.ty))];if(e.who)sub.push(esc(tx(e.who)));if(e.rep==='w')sub.push(t('ag.weekly'));if(e.rep==='y')sub.push(t('ag.yearly'));
+return '<button class="li cls evi" data-ev="'+e.id+'"><div class="t">'+(e.h?e.h+(e.e?'<small>'+e.e+'</small>':''):'<small>'+t('ag.allday')+'</small>')+'</div><div><div class="row" style="gap:8px"><span class="dot" style="background:'+tyC(e.ty)+'"></span><span class="n">'+esc(tx(e.ti)||tyN(e.ty))+'</span></div><div class="d">'+sub.join(' · ')+'</div></div><span class="chev">›</span></button>'}).join('')||'<div class="empty">'+t('ag.none')+'</div>')+'</div>';
+el.innerHTML=h}
+function evSheet(e,edit){EDR=edit?e.id:null;EREP=e.rep||'';
+sheet('<span class="k">'+cap1(fmtD(e.d,{weekday:'long',day:'numeric',month:'long'}))+'</span><h3>'+t(edit?'ag.editT':'ag.addT')+'</h3>'+
+'<p class="flab">'+t('ag.ty')+'</p><div class="chips" id="evTy">'+Object.keys(ETY).map(function(k){return '<button data-evty="'+k+'" aria-pressed="'+(k===e.ty)+'"><i class="cd" style="--c:'+tyC(k)+'"></i>'+esc(tyN(k))+'</button>'}).join('')+'<button class="addty" data-newty="1">'+t('ag.newTy')+'</button></div>'+
+'<label class="field"><span>'+t('ag.ti')+'</span><input id="evTi" value="'+esc(tx(e.ti))+'" placeholder="'+esc(t('ag.tiP'))+'"></label>'+
+'<label class="field"><span>'+t('ag.who')+'</span><input id="evWho" value="'+esc(tx(e.who))+'" placeholder="'+esc(t('ag.whoP'))+'"></label>'+
+'<div class="evrow"><label class="field"><span>'+t('ag.day')+'</span><input id="evD" type="date" value="'+e.d+'"></label><label class="field"><span>'+t('ag.from')+'</span><input id="evH" type="time" value="'+(e.h||'')+'"></label><label class="field"><span>'+t('ag.to')+'</span><input id="evE" type="time" value="'+(e.e||'')+'"></label></div>'+
+'<div class="chips" id="evRep" style="margin-top:14px"><button data-evrep="" aria-pressed="'+(!e.rep)+'">'+t('ag.once')+'</button><button data-evrep="w" aria-pressed="'+(e.rep==='w')+'">'+t('ag.week')+'</button></div>'+
+'<div class="acts">'+(edit?'<button class="btn ghost" data-evdel="'+e.id+'">'+t('ag.del')+'</button>':'<button class="btn ghost" data-close>'+t('r.no')+'</button>')+'<button class="btn" id="evSave">'+t('ag.save')+'</button></div>')}
+function evDraft(){var r=$('#evRep [aria-pressed=true]'),ty=$('#evTy [data-evty][aria-pressed=true]');return {id:EDR,edit:!!EDR,d:$('#evD').value,h:$('#evH').value,e:$('#evE').value,ty:ty?ty.dataset.evty:'reu',ti:$('#evTi').value.trim(),who:$('#evWho').value.trim(),rep:r?r.dataset.evrep:EREP}}
+function tySheet(){sheet('<span class="k">'+t('ag.ty')+'</span><h3>'+t('ag.tyT')+'</h3><p class="small">'+t('ag.tyP')+'</p><label class="field"><span>'+t('ag.tyN')+'</span><input id="tyN" placeholder="'+esc(t('ag.tyNP'))+'"></label><p class="flab">'+t('ag.tyC')+'</p><div class="sw" id="tySw">'+SW.map(function(c,i){return '<button data-sw="'+c+'" aria-pressed="'+(i===5)+'" style="--c:'+c+'" aria-label="'+c+'"></button>'}).join('')+'</div><div class="acts"><button class="btn ghost" data-tyback="1">'+t('r.no')+'</button><button class="btn" id="tySave">'+t('ag.tyMake')+'</button></div>')}
+document.addEventListener('click',function(ev0){var b=ev0.target.closest('button');if(!b)return;var d=b.dataset;
+if(d.hov){HOV=d.hov;renderMonth();return}
+if(d.mnav){MY.m+=+d.mnav;if(MY.m<0){MY.m=11;MY.y--}if(MY.m>11){MY.m=0;MY.y++}MSEL=(NOW.getFullYear()===MY.y&&NOW.getMonth()===MY.m)?ymd(NOW):ymd(new Date(MY.y,MY.m,1));renderMonth();return}
+if(d.md){MSEL=d.md;var dd=pd(d.md);if(dd.getMonth()!==MY.m)MY={y:dd.getFullYear(),m:dd.getMonth()};renderMonth();var m=$('#mday');if(m&&innerWidth<760){var r=m.getBoundingClientRect();if(r.top>innerHeight-180)m.scrollIntoView({behavior:'smooth',block:'start'})}return}
+if(d.mf){MHID[d.mf]=!MHID[d.mf];renderMonth();return}
+if(d.evnew){DRAFT=null;evSheet({d:d.evnew,h:'10:00',e:'11:00',ty:'reu',ti:'',who:'',rep:''},false);return}
+if(d.ev){var e1=EVT.filter(function(x){return x.id===d.ev})[0];if(e1){DRAFT=null;evSheet(JSON.parse(JSON.stringify(e1)),true)}return}
+if(d.evty){$$('#evTy [data-evty]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
+if(d.evrep!==undefined){$$('#evRep button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
+if(d.newty){DRAFT=$('#evD')&&$('#mask').classList.contains('on')?evDraft():null;tySheet();setTimeout(function(){var n=$('#tyN');if(n)n.focus()},60);return}
+if(d.sw){$$('#tySw button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});return}
+if(d.tyback){if(DRAFT)evSheet(DRAFT,DRAFT.edit);else close();return}
+if(b.id==='tySave'){var n=$('#tyN').value.trim();if(!n){$('#tyN').focus();return}var k='u'+Date.now().toString(36);ETY[k]={n:n,c:$('#tySw [aria-pressed=true]').dataset.sw};lg('ety',{p:n},ETY[k].c);if(DRAFT){DRAFT.ty=k;evSheet(DRAFT,DRAFT.edit)}else close();renderMonth();renderLog();toast(t('ag.tyOk'));return}
+if(b.id==='evSave'){var x=evDraft();if(!x.d){$('#evD').focus();return}if(x.e&&x.h&&x.e<x.h){var tm=x.e;x.e=x.h;x.h=tm}
+var old=x.id?EVT.filter(function(y){return y.id===x.id})[0]:null;var o={id:x.id||('e'+Date.now().toString(36)),d:x.d,h:x.h,e:x.e,ty:x.ty,ti:x.ti,who:x.who,rep:x.rep};
+if(ETY[o.ty]&&ETY[o.ty].off){o.h='';o.e=''}
+if(old)EVT[EVT.indexOf(old)]=o;else EVT.push(o);
+lg(old?'evu':'ev',{p:(o.ti||tyN(o.ty))+' · '+fmtD(o.d,{day:'numeric',month:'short'})},tyC(o.ty));
+MSEL=o.d;var od=pd(o.d);MY={y:od.getFullYear(),m:od.getMonth()};close();renderMonth();renderLog();toast(t('ag.saved'));return}
+if(d.evdel){var o2=EVT.filter(function(y){return y.id===d.evdel})[0];if(o2){EVT.splice(EVT.indexOf(o2),1);lg('evd',{p:tx(o2.ti)||tyN(o2.ty)},'#e08a5a')}close();renderMonth();renderLog();toast(t('ag.deleted'));return}
+if(d.del!==undefined||b.id==='addCls')renderMonth();
+});
 render();show();
 })();
 </script>
