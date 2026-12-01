@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120e0c">
+<title>Alchemy Estudio · Àrea de clients (exemple)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#120e0c;--ink2:#1b1613;--ink3:#26201b;--line:#f3eadc1f;--cream:#f3eadc;--sand:#cdbca4;--mute:#8f7f6b;--gold:#c9a36a;--gold2:#e9c27c;--ok:#9fbf8f;--warn:#e08a5a;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--ink);color:var(--cream);font:400 16px/1.5 Manrope,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:300}
+.k{font:600 11px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.mute{color:var(--mute)}
+/* barra superior */
+.demo{position:sticky;top:0;z-index:30;background:#0b0907f2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.demo .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font:600 10.5px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--gold2);border-radius:20px;padding:5px 10px;white-space:nowrap}
+.seg{display:flex;background:var(--ink3);border-radius:22px;padding:3px}
+.seg button{padding:7px 13px;border-radius:20px;font:600 12px Manrope;color:var(--sand);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.demo .sp{flex:1}
+/* contenedor */
+.app{max-width:1100px;margin:0 auto;padding:0 16px 110px}
+.view{display:none}.view.on{display:block;animation:in .45s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 8px}
+.top img{height:15px;opacity:.95}
+.wm{filter:invert(1) sepia(.25) brightness(.97)}
+.who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sand)}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink);display:grid;place-items:center;font:600 13px Manrope}
+h1{font:300 italic clamp(34px,7vw,52px)/1.05 'Cormorant Garamond',Georgia,serif;margin:18px 0 6px}
+h2{font:300 italic 28px/1.1 'Cormorant Garamond',Georgia,serif;margin:30px 0 12px}
+.lead{color:var(--sand);max-width:34em}
+/* tarjetas */
+.grid{display:grid;gap:12px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card.gold{background:linear-gradient(150deg,#2a2016,#17120e 70%);border-color:#c9a36a55}
+.row{display:flex;align-items:center;gap:12px}
+.row.sb{justify-content:space-between}
+.big{font:300 italic 40px/1 'Cormorant Garamond',Georgia,serif}
+.pill{font:600 11px Manrope;letter-spacing:.06em;padding:4px 9px;border-radius:20px;background:var(--ink3);color:var(--sand);white-space:nowrap}
+.pill.ok{background:#9fbf8f22;color:var(--ok)}.pill.warn{background:#e08a5a22;color:var(--warn)}.pill.gold{background:#e9c27c22;color:var(--gold2)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:30px;background:var(--cream);color:var(--ink);font:600 13px Manrope;letter-spacing:.02em;transition:transform .2s var(--ease),opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--cream);border:1px solid #f3eadc44}
+.btn.sm{padding:8px 13px;font-size:12px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.bar{height:6px;border-radius:6px;background:var(--ink3);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:6px;transition:width .8s var(--ease)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+/* login */
+.login{max-width:420px;margin:4vh auto 0;text-align:center}
+.login{position:relative;z-index:1}
+.lbg{position:fixed;inset:0;z-index:0}
+.lbg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.lbg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 28%,#120e0c99,transparent 70%),linear-gradient(180deg,#120e0cb3 0%,#120e0cc7 45%,#120e0cf2 80%)}
+#v-login .login{padding-bottom:80px}
+.lg{position:relative;width:min(250px,64vw);margin:0 auto 4px}
+.lg:before{content:'';position:absolute;left:50%;top:36%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#c9a36a40 0%,#c9a36a14 45%,transparent 70%);animation:br 6s ease-in-out infinite}
+.lg svg{position:relative;display:block;width:100%;height:auto;animation:br2 6s ease-in-out infinite}
+@keyframes br{50%{transform:translate(-50%,-50%) scale(1.18);opacity:.75}}
+@keyframes br2{50%{transform:scale(1.025)}}
+#v-login .field input{background:#120e0cb3}
+.field{display:block;text-align:left;margin:12px 0}
+.field span{display:block;font:600 10.5px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.field input,.field select{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--gold)}
+.login .btn{width:100%;margin-top:8px}
+.small{font-size:12.5px;color:var(--mute)}
+.small a{color:var(--gold2);text-decoration:none}
+/* pestañas de abajo */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0b0907f5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{max-width:640px;margin:0 auto;display:flex}
+.tabs button{flex:1;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10.5px Manrope;color:var(--mute);letter-spacing:.02em}
+.tabs button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tabs button[aria-current=true]{color:var(--gold2)}
+/* días y clases */
+.days{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;min-width:62px;padding:10px 8px;border-radius:14px;border:1px solid var(--line);text-align:center;font:600 11px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--sand)}
+.days button b{display:block;font:300 italic 22px/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--cream);margin-top:2px}
+.days button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.days button[aria-pressed=true] b{color:var(--ink)}
+.cls{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center}
+.cls .t{font:300 italic 26px/1 'Cormorant Garamond',Georgia,serif}
+.cls .n{font-weight:600}
+.cls .d{font-size:12.5px;color:var(--mute)}
+.li.cls{display:grid;grid-template-columns:58px 1fr auto;align-items:center;flex-wrap:nowrap}
+.seats{display:flex;gap:4px;margin-top:7px}
+.seats i{width:16px;height:5px;border-radius:3px;background:var(--ink3)}
+.seats i.f{background:var(--gold)}
+.seats i.me{background:var(--cream)}
+/* listas */
+.list{display:grid;gap:8px}
+.li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px;background:var(--ink2);border:1px solid var(--line);border-radius:14px}
+.li .m{flex:1 1 150px;min-width:0}
+.li .m b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .m span{font-size:12.5px;color:var(--mute)}
+/* body score */
+.score{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.ring{width:118px;height:118px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:300 italic 44px 'Cormorant Garamond',Georgia,serif}
+.evo{display:flex;gap:8px;margin-top:14px}
+.evo div{flex:1;text-align:center;padding:10px 4px;border-radius:12px;background:var(--ink3);font-size:11px;color:var(--mute)}
+.evo div b{display:block;font:300 italic 24px 'Cormorant Garamond',Georgia,serif;color:var(--cream)}
+.evo div.now{background:#e9c27c1f}.evo div.now b{color:var(--gold2)}
+.ar{display:grid;grid-template-columns:120px 1fr 30px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.ar em{font-style:normal;text-align:right;color:var(--sand)}
+/* panel dueña */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi .big{margin-top:6px}
+.att{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.att label{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:20px;background:var(--ink3);font-size:12.5px;cursor:pointer;user-select:none}
+.att input{accent-color:var(--gold2);width:15px;height:15px}
+.att label.si{background:#9fbf8f26;color:#cfe3c6}
+.search{width:100%;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;outline:none}
+.search:focus{border-color:var(--gold)}
+.filt{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.filt button{padding:7px 12px;border-radius:20px;border:1px solid var(--line);font:600 12px Manrope;color:var(--sand)}
+.filt button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.side{display:none}
+/* modal y aviso */
+.mask{position:fixed;inset:0;z-index:50;background:#000a;display:none;align-items:flex-end;justify-content:center;padding:16px}
+.mask.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:440px;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:22px;animation:up .35s var(--ease)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(min-width:760px){.mask{align-items:center}}
+.sheet h3{font:300 italic 30px/1.1 'Cormorant Garamond',Georgia,serif;margin:6px 0 10px}
+.sheet .acts{display:flex;gap:8px;margin-top:18px}
+.sheet .acts .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--cream);color:var(--ink);font:600 13px Manrope;padding:11px 18px;border-radius:30px;transition:.35s var(--ease);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{margin-top:28px;padding:14px 16px;border:1px dashed #c9a36a66;border-radius:14px;font-size:13px;color:var(--sand)}
+.note b{color:var(--gold2)}
+.todo{display:grid;gap:8px}
+.todo>button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:var(--ink2);border:1px solid var(--line)}
+.todo .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 15px Manrope;flex:none}
+.todo .ic.w{background:#e08a5a26;color:var(--warn)}.todo .ic.g{background:#e9c27c22;color:var(--gold2)}.todo .ic.o{background:#9fbf8f22;color:var(--ok)}
+.todo b{display:block;font-weight:600}.todo span{font-size:12.5px;color:var(--mute)}
+.todo .go{margin-left:auto;color:var(--mute);font-size:18px}
+.log{display:grid;gap:0;border-left:1px solid var(--line);margin-left:6px}
+.log div{position:relative;padding:0 0 14px 18px;font-size:13.5px}
+.log div:before{content:'';position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--gold))}
+.log time{display:block;font-size:11.5px;color:var(--mute);letter-spacing:.04em}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font:600 13px Manrope;color:var(--sand)}
+.fh{display:flex;align-items:center;gap:14px;margin-top:14px}
+.fh .av{width:56px;height:56px;font-size:18px}
+.fh h1{margin:0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(4,1fr)}}
+.facts div{background:var(--ink3);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--mute)}
+.facts b{display:block;font-size:15px;color:var(--cream);margin-top:2px}
+.hist{display:grid;gap:6px;margin-top:10px}
+.hist div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line)}
+.hist div:last-child{border:0}
+textarea{width:100%;min-height:80px;background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--cream);font:inherit;resize:vertical;outline:none;margin-top:10px}
+textarea:focus{border-color:var(--gold)}
+.li.tap{cursor:pointer}.li.tap:active{transform:scale(.99)}
+.li .chev{color:var(--mute);font-size:18px}
+.wa[hidden]{display:none}
+.wa{text-decoration:none;position:fixed;right:16px;bottom:86px;z-index:26;display:flex;align-items:center;gap:8px;padding:12px 16px 12px 13px;border-radius:30px;background:#25d366;color:#08140c;font:600 13px Manrope;box-shadow:0 8px 24px #0007}
+.wa svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:420px){.wa span{display:none}.wa{padding:13px}}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sel select{width:100%;background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--cream);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{padding:8px 12px;border-radius:20px;border:1px solid var(--line);font:600 12.5px Manrope;color:var(--sand)}
+.chips button[aria-pressed=true]{background:var(--gold2);border-color:var(--gold2);color:var(--ink)}
+.chips span{padding:6px 11px;border-radius:20px;background:#e9c27c22;color:var(--gold2);font:600 12px Manrope}
+.priv{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mute);margin-top:10px}
+.empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="in">
+<span class="tag" data-t="tag"></span>
+<div class="seg" role="group" id="modo">
+<button data-m="cli" aria-pressed="true" data-t="m.cli"></button>
+<button data-m="adm" aria-pressed="false" data-t="m.adm"></button>
+</div>
+<span class="sp"></span>
+<div class="seg" role="group" id="lng"><button data-l="ca" aria-pressed="true">CA</button><button data-l="es" aria-pressed="false">ES</button></div>
+</div></div>
+<main class="app">
+<!-- ============ ENTRAR ============ -->
+<section class="view on" id="v-login">
+<div class="lbg" aria-hidden="true"><img src="https://alchemyestudio.com/public/uploads/6a2f8a9e-86c7-4282-ac8f-6c40fe1fe502-m.webp" alt=""></div>
+<div class="login">
+<div class="lg"><svg viewBox="101 139 975 838" role="img" aria-label="Alchemy · Pilates · Yoga · Movement · Wellness"><defs><filter id="gk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.839 0 0 0 0 0.718 0 0 0 0 0.502 -0.703 -0.703 -0.703 0 1.886"/><feComponentTransfer><feFuncA type="linear" slope="1.17" intercept="-0.17"/></feComponentTransfer></filter></defs><image href="https://alchemyestudio.com/public/img/logo-emblem-gold.webp" width="1170" height="1170" filter="url(#gk)"/></svg></div>
+<h1 data-t="l.h"></h1>
+<p class="lead" style="margin:0 auto 10px" data-t="l.p"></p>
+<label class="field"><span data-t="l.mail"></span><input type="email" value="laura@exemple.com" autocomplete="off"></label>
+<label class="field"><span data-t="l.pass"></span><input type="password" value="exemple1234"></label>
+<button class="btn" id="go" data-t="l.go"></button>
+<p class="small" style="margin-top:16px"><a href="#" data-t="l.forgot"></a> · <span data-t="l.no"></span> <a href="#" data-t="l.reg"></a></p>
+</div>
+</section>
+<!-- ============ CLIENTA ============ -->
+<section class="view" id="v-cli">
+<div class="top"><img src="https://alchemyestudio.com/public/img/logo-wordmark-black.webp" class="wm" alt="Alchemy"><div class="who"><span>Laura M.</span><span class="av">LM</span></div></div>
+<div class="pane" id="p-ini">
+<h1><span data-t="c.hi"></span> Laura.</h1>
+<p class="lead" data-t="c.sub"></p>
+<div class="grid g2" style="margin-top:20px">
+<div class="card gold" id="nextCard"></div>
+<div class="card">
+<div id="memCard"></div>
+<div class="row sb" style="margin-top:16px;font-size:13px"><span data-t="c.week"></span><b id="wkCount"></b></div>
+<div class="bar" style="margin-top:8px"><i id="wkBar" style="width:0"></i></div>
+</div>
+</div>
+<h2 data-t="c.quick"></h2>
+<div class="grid g3">
+<button class="card" style="text-align:left" data-goto="res"><span class="k" data-t="t.res"></span><p class="serif" style="font-size:24px;margin-top:6px" data-t="c.q1"></p></button>
+<button class="card" style="text-align:left" data-goto="bs"><span class="k">Body Score</span><p class="serif" style="font-size:24px;margin-top:6px"><span data-t="c.q2"></span> <span id="bsQ"></span></p></button>
+<button class="card" style="text-align:left" data-goto="fac"><span class="k" data-t="t.fac"></span><p class="serif" style="font-size:24px;margin-top:6px" data-t="c.q3"></p></button>
+</div>
+</div>
+<div class="pane" id="p-res" hidden>
+<h1 data-t="r.h"></h1>
+<p class="lead" data-t="r.p"></p>
+<div class="days" id="days" style="margin-top:18px"></div>
+<div class="list" id="clsList" style="margin-top:10px"></div>
+<h2 data-t="r.mine"></h2>
+<div class="list" id="mine"></div>
+<h2 data-t="r.done"></h2>
+<div class="card"><div class="hist" id="done"></div></div>
+</div>
+<div class="pane" id="p-bs" hidden>
+<h1>Body Score</h1>
+<p class="lead" data-t="b.p"></p>
+<div class="grid g2" style="margin-top:20px">
+<div class="card">
+<div class="score">
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#26201b" stroke-width="8" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="url(#gg)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#c9a36a"/><stop offset="1" stop-color="#e9c27c"/></linearGradient></defs></svg><b id="bsNum"></b></div>
+<div id="bsLvl"></div>
+</div>
+<div class="evo" id="bsEvo"></div>
+</div>
+<div class="card" id="areas"></div>
+</div>
+</div>
+<div class="pane" id="p-fac" hidden>
+<h1 data-t="f.h"></h1>
+<p class="lead" data-t="f.p"></p>
+<div class="list" id="facList" style="margin-top:18px"></div>
+</div>
+<div class="pane" id="p-per" hidden>
+<h1 data-t="pe.h"></h1>
+<div class="grid g2" style="margin-top:16px">
+<div class="card">
+<span class="k" data-t="pe.dat"></span>
+<label class="field"><span data-t="pe.nom"></span><input value="Laura Martí"></label>
+<label class="field"><span data-t="l.mail"></span><input value="laura@exemple.com"></label>
+<label class="field"><span data-t="pe.tel"></span><input value="600 000 000"></label>
+</div>
+<div class="card">
+<span class="k" data-t="pe.fac"></span>
+<label class="field"><span>DNI / NIF</span><input value="00000000T"></label>
+<label class="field"><span data-t="pe.adr"></span><input value="Carrer d'exemple, 1"></label>
+<label class="field"><span data-t="pe.cp"></span><input value="17220 · Sant Feliu de Guíxols"></label>
+</div>
+</div>
+<div class="card gold" style="margin-top:12px">
+<span class="k" data-t="hs.k"></span>
+<p class="serif" style="font-size:24px;margin-top:6px" data-t="hs.h"></p>
+<label class="field"><span data-t="hs.inj"></span><textarea id="hsInj" data-ph="hs.injP"></textarea></label>
+<p class="small" style="margin-top:6px" data-t="hs.goal"></p>
+<div class="chips" id="hsGoals"></div>
+<p class="small" style="margin-top:14px" data-t="hs.pref"></p>
+<div class="chips" id="hsPref"></div>
+<label class="field"><span data-t="hs.more"></span><textarea id="hsMore" data-ph="hs.moreP"></textarea></label>
+<p class="priv">🔒 <span data-t="hs.priv"></span></p>
+</div>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="saveProf" data-t="pe.save"></button><button class="btn ghost" id="out" data-t="pe.out"></button></div>
+</div>
+</section>
+<!-- ============ DUEÑA ============ -->
+<section class="view" id="v-adm">
+<div class="top"><img src="https://alchemyestudio.com/public/img/logo-wordmark-black.webp" class="wm" alt="Alchemy"><div class="who"><span data-t="a.who"></span><span class="av">A</span></div></div>
+<div class="pane" id="p-hoy">
+<h1 data-t="a.h"></h1>
+<p class="lead" data-t="a.p"></p>
+<div class="kpis" style="margin-top:18px">
+<div class="card kpi"><span class="k" data-t="a.k1"></span><div class="big" id="kCls"></div></div>
+<div class="card kpi"><span class="k" data-t="a.k2"></span><div class="big" id="kRes"></div></div>
+<div class="card kpi"><span class="k" data-t="a.k3"></span><div class="big" id="kFree"></div></div>
+<div class="card kpi"><span class="k" data-t="a.k4"></span><div class="big" id="kPend"></div></div>
+</div>
+<h2 data-t="a.todo"></h2>
+<div class="todo" id="todo"></div>
+<h2 data-t="a.today"></h2>
+<div class="list" id="todayList"></div>
+<h2 data-t="a.log"></h2>
+<div class="log" id="logS"></div>
+<button class="btn ghost sm" style="margin-top:6px" data-p="rg" data-t="a.all"></button>
+</div>
+<div class="pane" id="p-cl" hidden>
+<h1 data-t="cl.h"></h1>
+<input class="search" id="q" placeholder="" data-ph="cl.s">
+<div class="filt" id="cfilt"></div>
+<div class="list" id="cliList"></div>
+</div>
+<div class="pane" id="p-fi" hidden></div>
+<div class="pane" id="p-rg" hidden>
+<h1 data-t="rg.h"></h1>
+<p class="lead" data-t="rg.p"></p>
+<div class="log" id="logAll" style="margin-top:18px"></div>
+</div>
+<div class="pane" id="p-co" hidden>
+<h1 data-t="co.h"></h1>
+<p class="lead" data-t="co.p"></p>
+<div class="list" id="payList" style="margin-top:18px"></div>
+</div>
+<div class="pane" id="p-ho" hidden>
+<h1 data-t="ho.h"></h1>
+<p class="lead" data-t="ho.p"></p>
+<div class="days" id="adays" style="margin-top:18px"></div>
+<div class="list" id="aList" style="margin-top:10px"></div>
+<div style="margin-top:12px"><button class="btn ghost sm" id="addCls" data-t="ho.add"></button></div>
+</div>
+</section>
+<p class="note"><span id="note"></span> <button class="btn ghost sm" style="margin-left:6px" id="reset" data-t="reset"></button></p>
+</main>
+<a class="wa" id="wa" hidden href="#" data-help><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg><span data-t="wa"></span></a>
+<nav class="tabs" id="tabsCli" hidden><div class="in">
+<button data-p="ini" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg><span data-t="t.ini"></span></button>
+<button data-p="res"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-t="t.res"></span></button>
+<button data-p="bs"><svg viewBox="0 0 24 24"><path d="M12 20c-4-3-6-6-6-9a6 6 0 0 1 12 0c0 3-2 6-6 9z"/><path d="M12 8v5"/></svg><span>Body Score</span></button>
+<button data-p="fac"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span data-t="t.fac"></span></button>
+<button data-p="per"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-t="t.per"></span></button>
+</div></nav>
+<nav class="tabs" id="tabsAdm" hidden><div class="in">
+<button data-p="hoy" aria-current="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span data-t="t.hoy"></span></button>
+<button data-p="cl"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c1-3.5 3.3-5 6-5s5 1.5 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.5 0 4.3 1.3 5 4"/></svg><span data-t="t.cl"></span></button>
+<button data-p="co"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span data-t="t.co"></span></button>
+<button data-p="ho"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3"/></svg><span data-t="t.ho"></span></button>
+</div></nav>
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var L=store.get('al-demo-l')||'ca';
+var T={
+ca:{tag:'Exemple · dades inventades','m.cli':'Vista clienta','m.adm':'Vista estudi',
+'l.h':'Respira i entra.','l.p':'Entra per reservar, veure les teves factures i el teu Body Score.','l.mail':'Correu electrònic','l.pass':'Contrasenya','l.go':'Entrar','l.forgot':'Has oblidat la contrasenya?','l.no':'Encara no tens compte?','l.reg':'Registra’t aquí',
+'c.hi':'Hola,','c.sub':'Aquí tens les teves classes, la teva membresia i com avances.','c.next':'La teva propera classe','c.none':'No tens cap classe reservada.','c.mem':'La teva membresia','c.mes':'mes','c.memT':'3 classes per setmana','c.memD':'Fins a 2 Reformer a la setmana','c.week':'Classes reservades aquesta setmana','c.quick':'Accessos ràpids','c.q1':'Reserva una classe','c.q2':'Ara tens','c.q3':'Descarrega-les','c.cancel':'Cancel·lar','c.cantC':'Ja no es pot cancel·lar (menys de 12 h)',
+'t.ini':'Inici','t.res':'Reservar','t.fac':'Factures','t.per':'Perfil','t.hoy':'Avui','t.cl':'Clientes','t.co':'Cobraments','t.ho':'Horari',
+'r.h':'Reserva la teva classe.','r.p':'Tria el dia i la classe. Pots cancel·lar fins a 12 h abans.','r.mine':'Les teves reserves','r.book':'Reservar','r.full':'Completa','r.yours':'Reservada','r.free':'places lliures de','r.confT':'Confirmes la reserva?','r.confP':'Recorda: pots cancel·lar fins a 12 h abans de la classe.','r.ok':'Reserva feta. T’esperem!','r.cancelled':'Reserva cancel·lada.','r.limit':'Has arribat a les 3 classes d’aquesta setmana.','r.yes':'Sí, reservar','r.no':'Tornar',
+'b.p':'La teva valoració física: sis àrees i una puntuació sobre 100. La repetim cada 12 setmanes.','b.lvl':'Bon progrés','b.need1':'Et falta 1 punt per a {l}.','b.needN':'Et falten {n} punts per a {l}.','b.max':'Nivell màxim. Enhorabona!','b.today':'Avui','b.areas':'Les teves àrees',
+'f.h':'Les teves factures.','f.p':'Totes les teves factures, a punt per descarregar.','f.paid':'Pagada','f.dl':'Descarregar','f.mem':'Membresia Or','f.dlok':'En la versió real es descarregaria el PDF.',
+'pe.h':'El teu perfil.','pe.dat':'Les teves dades','pe.nom':'Nom','pe.tel':'Telèfon','pe.fac':'Dades de facturació','pe.adr':'Adreça','pe.cp':'Codi postal i ciutat','pe.save':'Desar canvis','pe.saved':'Canvis desats.','pe.out':'Tancar sessió',
+'a.who':'Alchemy · estudi','a.h':'Bon dia.','a.p':'Tot el que passa avui a l’estudi, d’un cop d’ull.','a.k1':'Classes avui','a.k2':'Reserves avui','a.k3':'Places lliures','a.k4':'Cobraments pendents','a.today':'Classes d’avui','a.mark':'Marca qui ha vingut','a.came':'Han vingut',
+'cl.h':'Les teves clientes.','cl.s':'Cerca per nom…','cl.all':'Totes','cl.ok':'Al dia','cl.pend':'Pendent','cl.since':'Sòcia des de',
+'co.h':'Cobraments.','co.p':'Qui ha pagat aquest mes i qui encara no.','co.paid':'Pagat','co.pend':'Pendent','co.mark':'Marcar com a pagat','co.remind':'Enviar recordatori','co.marked':'Marcat com a pagat.','co.sent':'Recordatori enviat (exemple).',
+'ho.h':'Horari de la setmana.','ho.p':'Afegeix o treu classes i surten soles a la web i a l’àrea de clientes.','ho.add':'+ Afegir classe','ho.added':'Classe afegida a l’horari (exemple).','ho.del':'Treure','ho.deleted':'Classe treta de l’horari (exemple).',
+note:'<b>Exemple per ensenyar.</b> Les dades són inventades i no està connectat a res. Els preus, les classes i l’horari són els de la vostra web. Els canvis que facis es queden guardats en aquest aparell.',reset:'Tornar a començar',
+'a.todo':'Per fer avui','a.log':'El que ha passat','a.all':'Veure tot el registre','td.pay':'cobraments pendents','td.payS':'Toca per veure qui falta','td.full':'classes plenes avui','td.fullS':'No queden places','td.att':'classes per passar llista','td.attS':'Marca qui ha vingut','td.ok':'Tot al dia','td.okS':'No tens res pendent',
+'rg.h':'Registre.','rg.p':'Tot el que passa queda apuntat: reserves, cancel·lacions, assistència, cobraments i canvis d’horari.',
+'fi.back':'← Clientes','fi.mem':'Membresia','fi.pay':'Aquest mes','fi.since':'Sòcia des de','fi.cls':'Classes aquest mes','fi.next':'Properes reserves','fi.none':'Cap reserva.','fi.hist':'Últimes classes','fi.came':'Va venir','fi.miss':'No va venir','fi.fac':'Factures','fi.bs':'Body Score','fi.note':'Notes (lesions, preferències…)','fi.save':'Desar nota','fi.saved':'Nota desada a la fitxa.','fi.call':'Trucar','fi.wa':'WhatsApp','fi.mail':'Correu','fi.ex':'En la versió real s’obriria directament.',
+'r.done':'Classes fetes','bs.new':'+ Nova valoració','bs.t':'Nova valoració','bs.p':'Apunta com ha sortit cada àrea (de 0 a 10) i la puntuació total sobre 100. A la clienta li surt sola a la seva àrea.','bs.tot':'Puntuació total (0–100)','bs.save':'Desar valoració','bs.saved':'Valoració desada. Ja la veu a la seva àrea.','bs.how':'Com es calcula el total ho decideix l’estudi.',wa:'Necessites ajuda?','h.t':'Necessites ajuda?','h.p':'Escriu-nos i et responem tan aviat com puguem.','h.wa':'Escriure per WhatsApp','h.call':'Trucar a l’estudi','h.msg':'Hola! Soc clienta d’Alchemy i tinc un dubte: ',
+'st.act':'Activa','st.pau':'Pausada','st.baja':'De baixa','pl.flex':'Flexible','pl.six':'6 mesos','m.state':'Estat','m.pause':'Pausar','m.react':'Reactivar','m.off':'Donar de baixa','m.chg':'Canviar membresia','m.apply':'Aplicar canvi','m.offT':'Donar de baixa la membresia?','m.offP':'Deixarà de reservar classes i no se li cobrarà més. Es pot reactivar quan vulgui.','m.yesOff':'Sí, donar de baixa','m.pausedC':'La teva membresia està pausada. Per reactivar-la, escriu-nos.','m.offC':'La teva membresia està de baixa. Per tornar, escriu-nos.','m.ask':'Vols pausar-la o canviar-la? Escriu-nos',
+'cl.pau':'Pausades','cl.baja':'De baixa','cl.rq':'Sol·licituds',
+'rq.open':'Canviar o pausar','rq.talk':'Prefereixo parlar-ho','rq.t':'Què vols fer amb la teva membresia?','rq.p':'Envia la sol·licitud i l’estudi te la confirma. No cal trucar.','rq.o1':'Canviar de membresia','rq.o2':'Pausar-la','rq.o3':'Donar-me de baixa','rq.send':'Enviar sol·licitud','rq.sent':'Sol·licitud enviada. T’avisarem quan estigui confirmada.','rq.pend':'Pendent de confirmar','rq.cancel':'Anul·lar la sol·licitud','rq.now':'Ara té','rq.see':'Veure fitxa','rq.cancelled':'Sol·licitud anul·lada.','rq.chgTo':'Canvi a','rq.pau':'Pausar la membresia','rq.baja':'Donar-se de baixa','rq.rule':'Si tens una membresia de 6 mesos, el canvi s’aplica quan s’acabi el compromís.',
+'td.req':'sol·licituds de membresia','td.reqS':'Toca per confirmar-les','fi.req':'Ha demanat','fi.ok':'Confirmar','fi.no':'Rebutjar','fi.reqOk':'Sol·licitud confirmada.','fi.reqNo':'Sol·licitud rebutjada.',
+'hs.k':'Salut, objectius i preferències','hs.h':'Explica’ns com estàs.','hs.pref':'Les teves preferències','hs.inj':'Lesions o molèsties','hs.injP':'Ex.: molèstia al genoll dret, operació d’esquena fa 2 anys…','hs.goal':'Què vols millorar? (pots triar-ne més d’una)','hs.more':'Alguna cosa més que hàgim de saber?','hs.moreP':'Ex.: prefereixo la mateixa instructora, avisa’m per WhatsApp…',pf:['Matins','Migdies','Tardes','Reformer','Movement','Ioga','Força','Classes tranquil·les','Classes intenses','Avisos per WhatsApp'],'fi.pref':'Prefereix','hs.priv':'Només ho veu l’equip d’Alchemy, per adaptar-te les classes.','hs.saved':'Dades desades. L’estudi ja ho pot veure a la teva fitxa.',
+'fi.told':'El que ens ha explicat','fi.inj':'Lesions o molèsties','fi.goals':'Vol millorar','fi.more':'Altres','fi.notold':'Encara no ha omplert aquesta part.',
+gl:['Flexibilitat','Força','Postura','Mal d’esquena','Equilibri','Estrès i relaxació','Tornar després d’una lesió','Embaràs o postpart'],
+lg:{rq:'{w} ha demanat: {p}',rqok:'Sol·licitud de {w} confirmada: {p}',rqno:'Sol·licitud de {w} rebutjada',prof:'{w} ha actualitzat les seves lesions, objectius i preferències',bs:'Nova valoració de Body Score per a {w}: {p}',mpau:'Membresia de {w} pausada',mact:'Membresia de {w} reactivada',mbaja:'{w} s’ha donat de baixa',mchg:'Membresia de {w} canviada a {p}',res:'{w} ha reservat {c} · {d} {h}',can:'{w} ha cancel·lat {c} · {d} {h}',pay:'{w} · cobrament de {p} marcat com a pagat',rem:'Recordatori de pagament enviat a {w}',att:'{w} ha vingut a {c} de les {h}',add:'Classe afegida: {c} · {d} {h}',del:'Classe treta: {c} · {d} {h}',note:'Nota actualitzada a la fitxa de {w}',reg:'{w} s’ha registrat com a clienta'}},
+es:{tag:'Ejemplo · datos inventados','m.cli':'Vista clienta','m.adm':'Vista estudio',
+'l.h':'Respira y entra.','l.p':'Entra para reservar, ver tus facturas y tu Body Score.','l.mail':'Correo electrónico','l.pass':'Contraseña','l.go':'Entrar','l.forgot':'¿Has olvidado la contraseña?','l.no':'¿Aún no tienes cuenta?','l.reg':'Regístrate aquí',
+'c.hi':'Hola,','c.sub':'Aquí tienes tus clases, tu membresía y cómo avanzas.','c.next':'Tu próxima clase','c.none':'No tienes ninguna clase reservada.','c.mem':'Tu membresía','c.mes':'mes','c.memT':'3 clases por semana','c.memD':'Hasta 2 Reformer a la semana','c.week':'Clases reservadas esta semana','c.quick':'Accesos rápidos','c.q1':'Reserva una clase','c.q2':'Ahora tienes','c.q3':'Descárgalas','c.cancel':'Cancelar','c.cantC':'Ya no se puede cancelar (menos de 12 h)',
+'t.ini':'Inicio','t.res':'Reservar','t.fac':'Facturas','t.per':'Perfil','t.hoy':'Hoy','t.cl':'Clientas','t.co':'Cobros','t.ho':'Horario',
+'r.h':'Reserva tu clase.','r.p':'Elige el día y la clase. Puedes cancelar hasta 12 h antes.','r.mine':'Tus reservas','r.book':'Reservar','r.full':'Completa','r.yours':'Reservada','r.free':'plazas libres de','r.confT':'¿Confirmas la reserva?','r.confP':'Recuerda: puedes cancelar hasta 12 h antes de la clase.','r.ok':'Reserva hecha. ¡Te esperamos!','r.cancelled':'Reserva cancelada.','r.limit':'Ya tienes las 3 clases de esta semana.','r.yes':'Sí, reservar','r.no':'Volver',
+'b.p':'Tu valoración física: seis áreas y una puntuación sobre 100. La repetimos cada 12 semanas.','b.lvl':'Buen progreso','b.need1':'Te falta 1 punto para {l}.','b.needN':'Te faltan {n} puntos para {l}.','b.max':'Nivel máximo. ¡Enhorabuena!','b.today':'Hoy','b.areas':'Tus áreas',
+'f.h':'Tus facturas.','f.p':'Todas tus facturas, listas para descargar.','f.paid':'Pagada','f.dl':'Descargar','f.mem':'Membresía Oro','f.dlok':'En la versión real se descargaría el PDF.',
+'pe.h':'Tu perfil.','pe.dat':'Tus datos','pe.nom':'Nombre','pe.tel':'Teléfono','pe.fac':'Datos de facturación','pe.adr':'Dirección','pe.cp':'Código postal y ciudad','pe.save':'Guardar cambios','pe.saved':'Cambios guardados.','pe.out':'Cerrar sesión',
+'a.who':'Alchemy · estudio','a.h':'Buenos días.','a.p':'Todo lo que pasa hoy en el estudio, de un vistazo.','a.k1':'Clases hoy','a.k2':'Reservas hoy','a.k3':'Plazas libres','a.k4':'Cobros pendientes','a.today':'Clases de hoy','a.mark':'Marca quién ha venido','a.came':'Han venido',
+'cl.h':'Tus clientas.','cl.s':'Busca por nombre…','cl.all':'Todas','cl.ok':'Al día','cl.pend':'Pendiente','cl.since':'Socia desde',
+'co.h':'Cobros.','co.p':'Quién ha pagado este mes y quién todavía no.','co.paid':'Pagado','co.pend':'Pendiente','co.mark':'Marcar como pagado','co.remind':'Enviar recordatorio','co.marked':'Marcado como pagado.','co.sent':'Recordatorio enviado (ejemplo).',
+'ho.h':'Horario de la semana.','ho.p':'Añade o quita clases y salen solas en la web y en el área de clientas.','ho.add':'+ Añadir clase','ho.added':'Clase añadida al horario (ejemplo).','ho.del':'Quitar','ho.deleted':'Clase quitada del horario (ejemplo).',
+note:'<b>Ejemplo para enseñar.</b> Los datos son inventados y no está conectado a nada. Los precios, las clases y el horario son los de vuestra web. Los cambios que hagas se quedan guardados en este aparato.',reset:'Volver a empezar',
+'a.todo':'Para hacer hoy','a.log':'Lo que ha pasado','a.all':'Ver todo el registro','td.pay':'cobros pendientes','td.payS':'Toca para ver quién falta','td.full':'clases llenas hoy','td.fullS':'No quedan plazas','td.att':'clases para pasar lista','td.attS':'Marca quién ha venido','td.ok':'Todo al día','td.okS':'No tienes nada pendiente',
+'rg.h':'Registro.','rg.p':'Todo lo que pasa queda apuntado: reservas, cancelaciones, asistencia, cobros y cambios de horario.',
+'fi.back':'← Clientas','fi.mem':'Membresía','fi.pay':'Este mes','fi.since':'Socia desde','fi.cls':'Clases este mes','fi.next':'Próximas reservas','fi.none':'Ninguna reserva.','fi.hist':'Últimas clases','fi.came':'Vino','fi.miss':'No vino','fi.fac':'Facturas','fi.bs':'Body Score','fi.note':'Notas (lesiones, preferencias…)','fi.save':'Guardar nota','fi.saved':'Nota guardada en la ficha.','fi.call':'Llamar','fi.wa':'WhatsApp','fi.mail':'Correo','fi.ex':'En la versión real se abriría directamente.',
+'r.done':'Clases hechas','bs.new':'+ Nueva valoración','bs.t':'Nueva valoración','bs.p':'Apunta cómo ha salido cada área (de 0 a 10) y la puntuación total sobre 100. A la clienta le sale sola en su área.','bs.tot':'Puntuación total (0–100)','bs.save':'Guardar valoración','bs.saved':'Valoración guardada. Ya la ve en su área.','bs.how':'Cómo se calcula el total lo decide el estudio.',wa:'¿Necesitas ayuda?','h.t':'¿Necesitas ayuda?','h.p':'Escríbenos y te respondemos lo antes posible.','h.wa':'Escribir por WhatsApp','h.call':'Llamar al estudio','h.msg':'¡Hola! Soy clienta de Alchemy y tengo una duda: ',
+'st.act':'Activa','st.pau':'Pausada','st.baja':'De baja','pl.flex':'Flexible','pl.six':'6 meses','m.state':'Estado','m.pause':'Pausar','m.react':'Reactivar','m.off':'Dar de baja','m.chg':'Cambiar membresía','m.apply':'Aplicar cambio','m.offT':'¿Dar de baja la membresía?','m.offP':'Dejará de reservar clases y no se le cobrará más. Se puede reactivar cuando quiera.','m.yesOff':'Sí, dar de baja','m.pausedC':'Tu membresía está pausada. Para reactivarla, escríbenos.','m.offC':'Tu membresía está de baja. Para volver, escríbenos.','m.ask':'¿Quieres pausarla o cambiarla? Escríbenos',
+'cl.pau':'Pausadas','cl.baja':'De baja','cl.rq':'Solicitudes',
+'rq.open':'Cambiar o pausar','rq.talk':'Prefiero hablarlo','rq.t':'¿Qué quieres hacer con tu membresía?','rq.p':'Envía la solicitud y el estudio te la confirma. No hace falta llamar.','rq.o1':'Cambiar de membresía','rq.o2':'Pausarla','rq.o3':'Darme de baja','rq.send':'Enviar solicitud','rq.sent':'Solicitud enviada. Te avisaremos cuando esté confirmada.','rq.pend':'Pendiente de confirmar','rq.cancel':'Anular la solicitud','rq.now':'Ahora tiene','rq.see':'Ver ficha','rq.cancelled':'Solicitud anulada.','rq.chgTo':'Cambio a','rq.pau':'Pausar la membresía','rq.baja':'Darse de baja','rq.rule':'Si tienes una membresía de 6 meses, el cambio se aplica cuando acabe el compromiso.',
+'td.req':'solicitudes de membresía','td.reqS':'Toca para confirmarlas','fi.req':'Ha pedido','fi.ok':'Confirmar','fi.no':'Rechazar','fi.reqOk':'Solicitud confirmada.','fi.reqNo':'Solicitud rechazada.',
+'hs.k':'Salud, objetivos y preferencias','hs.h':'Cuéntanos cómo estás.','hs.pref':'Tus preferencias','hs.inj':'Lesiones o molestias','hs.injP':'Ej.: molestia en la rodilla derecha, operación de espalda hace 2 años…','hs.goal':'¿Qué quieres mejorar? (puedes elegir varias)','hs.more':'¿Algo más que debamos saber?','hs.moreP':'Ej.: prefiero la misma instructora, avísame por WhatsApp…',pf:['Mañanas','Mediodías','Tardes','Reformer','Movement','Yoga','Fuerza','Clases tranquilas','Clases intensas','Avisos por WhatsApp'],'fi.pref':'Prefiere','hs.priv':'Solo lo ve el equipo de Alchemy, para adaptarte las clases.','hs.saved':'Datos guardados. El estudio ya lo puede ver en tu ficha.',
+'fi.told':'Lo que nos ha contado','fi.inj':'Lesiones o molestias','fi.goals':'Quiere mejorar','fi.more':'Otros','fi.notold':'Todavía no ha rellenado esta parte.',
+gl:['Flexibilidad','Fuerza','Postura','Dolor de espalda','Equilibrio','Estrés y relajación','Volver tras una lesión','Embarazo o posparto'],
+lg:{rq:'{w} ha pedido: {p}',rqok:'Solicitud de {w} confirmada: {p}',rqno:'Solicitud de {w} rechazada',prof:'{w} ha actualizado sus lesiones, objetivos y preferencias',bs:'Nueva valoración de Body Score para {w}: {p}',mpau:'Membresía de {w} pausada',mact:'Membresía de {w} reactivada',mbaja:'{w} se ha dado de baja',mchg:'Membresía de {w} cambiada a {p}',res:'{w} ha reservado {c} · {d} {h}',can:'{w} ha cancelado {c} · {d} {h}',pay:'{w} · cobro de {p} marcado como pagado',rem:'Recordatorio de pago enviado a {w}',att:'{w} ha venido a {c} de las {h}',add:'Clase añadida: {c} · {d} {h}',del:'Clase quitada: {c} · {d} {h}',note:'Nota actualizada en la ficha de {w}',reg:'{w} se ha registrado como clienta'}}};
+var DAYS={ca:['Dl','Dt','Dc','Dj','Dv'],es:['Lu','Ma','Mi','Ju','Vi']},DAYL={ca:['dilluns','dimarts','dimecres','dijous','divendres'],es:['lunes','martes','miércoles','jueves','viernes']};
+var DNUM=[30,1,2,3,4];
+var CL={foundation:['Foundation','ref',50,4],essence:['Essence','ref',50,4],flow:['Flow','ref',50,4],evolve:['Evolve','ref',50,4],aria:['Aria','mov',45,4],ignite:['Ignite','str',45,4],tabata:['Circuit Tabata','str',50,8],aqua:['Aqua','yoga',60,4],terra:['Terra','barre',50,4]};
+var GN={ca:{ref:'Pilates Reformer',mov:'Movement',str:'Força',yoga:'Ioga',barre:'Barre'},es:{ref:'Pilates Reformer',mov:'Movement',str:'Fuerza',yoga:'Yoga',barre:'Barre'}};
+var HCOL={ref:'#e9c27c',mov:'#d9a3b8',str:'#e08a5a',yoga:'#8fb8c9',barre:'#9fbf8f'};
+var SCH=[[['08:45','aqua'],['17:30','flow'],['18:45','aria']],[['08:00','essence'],['18:00','essence'],['19:15','ignite']],[['07:30','flow'],['08:45','aria'],['17:30','essence'],['18:45','terra']],[['08:00','flow'],['09:00','aqua'],['19:15','flow']],[['08:45','terra'],['17:30','tabata']]];
+var UID=0;SCH=SCH.map(function(d){return d.map(function(c){return [c[0],c[1],'s'+(UID++)]})});
+var PEOPLE=['Marta R.','Núria P.','Anna G.','Carla S.','Júlia V.','Elena F.','Sara B.','Montse C.','Laia T.','Paula D.','Clara N.','Irene M.'];
+var TODAY=0;
+/* ocupación inventada por clase */
+var occ={};SCH.forEach(function(d,i){d.forEach(function(c,j){var cap=CL[c[1]][3],seed=(i*7+j*5+3)%cap,o=occ[c[2]]={n:Math.min(cap,seed+(cap>4?3:1)),cap:cap,who:[]};for(var k=0;k<cap;k++)o.who.push(PEOPLE[(i*3+j*4+k)%PEOPLE.length])})});
+occ[SCH[0][1][2]].n=4;occ[SCH[2][0][2]].n=4;
+var mine=[SCH[3][0][2]];occ[mine[0]].n=Math.min(occ[mine[0]].n+1,4);
+var dayC=TODAY,dayA=TODAY;
+function t(k){return (T[L]&&T[L][k])||T.es[k]||k}
+function render(){
+document.documentElement.lang=L;
+$$('[data-t]').forEach(function(e){e.innerHTML=t(e.dataset.t)});
+$$('[data-ph]').forEach(function(e){e.placeholder=t(e.dataset.ph)});
+$$('#lng button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===L)});
+$('#note').innerHTML=t('note');
+renderProf();renderNext();renderDays();renderCls();renderMine();renderDone();renderAreas();renderFac();renderAdm();renderCli();renderPay();renderADays();renderAList();renderLog();if(cur){renderFi();selPrice()}
+}
+function cls(id){var c=CL[id];return {name:c[0],g:c[1],dur:c[2],cap:c[3]}}
+function key2(k){for(var d=0;d<SCH.length;d++)for(var j=0;j<SCH[d].length;j++)if(SCH[d][j][2]===k)return {d:d,j:j,slot:SCH[d][j]};return null}
+function sortMine(){return mine.filter(key2).sort(function(a,b){var x=key2(a),y=key2(b);return x.d-y.d||(x.slot[0]<y.slot[0]?-1:1)})}
+function hoursTo(k){var x=key2(k);var hm=x.slot[0].split(':');return (x.d-TODAY)*24+(+hm[0])+(+hm[1])/60-7}
+function renderMem(){var c=CLI[0],i=TORD.indexOf(c[1]),st=c[5];
+$('#memCard').innerHTML='<div class="row sb"><span class="k">'+t('c.mem')+'</span><span class="pill '+(st==='act'?'gold':st==='pau'?'gold':'warn')+'">'+TIERN[L][c[1]]+' · '+c[2]+'/'+t('c.mes')+(st!=='act'?' · '+t('st.'+st):'')+'</span></div><p class="serif" style="font-size:26px;margin:10px 0 2px">'+TTX[L][i][0]+'</p><p class="small">'+TTX[L][i][1]+' · '+t('pl.'+c[6])+'</p>'+(st!=='act'?'<p class="small" style="color:var(--gold2);margin-top:8px">'+t(st==='pau'?'m.pausedC':'m.offC')+'</p>':'')+(REQ['Laura Martí']?'<p class="pill gold" style="display:inline-block;margin-top:10px;white-space:normal">'+t('rq.pend')+': '+reqTxt(REQ['Laura Martí'])+'</p><br><button class="btn ghost sm" style="margin-top:8px" id="rqCancel">'+t('rq.cancel')+'</button>':'<div class="mbtns"><button class="btn sm" id="rqOpen">'+t('rq.open')+'</button><a href="#" class="btn ghost sm" data-help>'+t('rq.talk')+'</a></div>');}
+function renderNext(){renderMem();var hq=bsOf('Laura Martí');$('#bsQ').textContent=hq[hq.length-1].v;
+var b=$('#nextCard');var m=sortMine();
+$('#wkCount').textContent=mine.length+' / '+lim();$('#wkBar').style.width=Math.min(100,mine.length/lim()*100)+'%';
+if(!m.length){b.innerHTML='<span class="k">'+t('c.next')+'</span><p class="serif" style="font-size:26px;margin-top:10px">'+t('c.none')+'</p><button class="btn sm" style="margin-top:14px" data-goto="res">'+t('c.q1')+'</button>';return}
+var x=key2(m[0]),c=cls(x.slot[1]),can=hoursTo(m[0])>=12;
+b.innerHTML='<span class="k">'+t('c.next')+'</span><div class="row" style="margin-top:12px;align-items:flex-end;gap:16px"><div class="big">'+x.slot[0]+'</div><div><b style="font-size:17px">'+c.name+'</b><div class="small">'+DAYL[L][x.d]+' · '+GN[L][c.g]+' · '+c.dur+' min</div></div></div>'+(can?'<button class="btn ghost sm" style="margin-top:16px" data-cancel="'+m[0]+'">'+t('c.cancel')+'</button>':'<p class="small" style="margin-top:14px">'+t('c.cantC')+'</p>');
+$('#wkCount').textContent=mine.length+' / '+lim();$('#wkBar').style.width=Math.min(100,mine.length/lim()*100)+'%';
+}
+function renderDays(){
+$('#days').innerHTML=DAYS[L].map(function(d,i){return '<button aria-pressed="'+(i===dayC)+'" data-day="'+i+'">'+d+'<b>'+DNUM[i]+'</b></button>'}).join('');
+}
+function seats(o,me){var h='';for(var i=0;i<o.cap;i++)h+='<i class="'+(i<o.n?(me&&i===o.n-1?'me':'f'):'')+'"></i>';return '<div class="seats">'+h+'</div>'}
+function renderCls(){
+$('#clsList').innerHTML=SCH[dayC].map(function(s,j){var k=s[2],c=cls(s[1]),o=occ[k],isMine=mine.indexOf(k)>-1,full=o.n>=o.cap;
+var act=isMine?'<span class="pill ok">'+t('r.yours')+'</span>':full?'<span class="pill">'+t('r.full')+'</span>':'<button class="btn sm" data-book="'+k+'">'+t('r.book')+'</button>';
+return '<div class="li cls"><div class="t">'+s[0]+'</div><div><div class="row" style="gap:8px"><span class="dot" style="background:'+HCOL[c.g]+'"></span><span class="n">'+c.name+'</span></div><div class="d">'+GN[L][c.g]+' · '+c.dur+' min · '+(o.cap-o.n)+' '+t('r.free')+' '+o.cap+'</div>'+seats(o,isMine)+'</div>'+act+'</div>'}).join('');
+}
+function renderMine(){
+var m=sortMine();
+$('#mine').innerHTML=m.length?m.map(function(k){var x=key2(k),c=cls(x.slot[1]),can=hoursTo(k)>=12;return '<div class="li"><span class="dot" style="background:'+HCOL[c.g]+'"></span><div class="m"><b>'+c.name+' · '+x.slot[0]+'</b><span>'+DAYL[L][x.d]+' '+DNUM[x.d]+' · '+c.dur+' min</span></div>'+(can?'<button class="btn ghost sm" data-cancel="'+k+'">'+t('c.cancel')+'</button>':'<span class="pill">−12 h</span>')+'</div>'}).join(''):'<div class="empty">'+t('c.none')+'</div>';
+}
+var MON={ca:['Gen.','Febr.','Març','Abr.','Maig','Juny','Jul.','Ag.','Set.','Oct.','Nov.','Des.'],es:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']};
+var LVL=[['Foundation',0,40],['Essence',41,60],['Flow',61,80],['Evolve',81,100]];
+function lvl(v){for(var i=0;i<LVL.length;i++)if(v<=LVL[i][2])return i;return 3}
+var BSH={};
+var REQ={'Júlia V.':{k:'chg',tier:'Or',plan:'flex'}};
+function reqTxt(r){return r.k==='pau'?t('rq.pau'):r.k==='baja'?t('rq.baja'):t('rq.chgTo')+' '+TIERN[L][r.tier]+' · '+t('pl.'+r.plan)+' · '+PR[r.plan][r.tier]+' €/'+t('c.mes')}
+var PROF={'Núria P.':{inj:'Molèstia a l’espatlla dreta.',g:[0,2],p:[0,5],more:''},'Carla S.':{inj:'',g:[1,5],p:[2,8],more:''},'Elena F.':{inj:'Operada del genoll esquerre fa un any.',g:[6,4],p:[0,7],more:''}};
+function glab(i){return (T[L].gl||T.es.gl)[i]}
+function renderProf(){var p=PROF['Laura Martí']||{inj:'',g:[],p:[],more:''};p.p=p.p||[];$('#hsPref').innerHTML=(T[L].pf||T.es.pf).map(function(x,i){return '<button aria-pressed="'+(p.p.indexOf(i)>-1)+'" data-pf="'+i+'">'+x+'</button>'}).join('');$('#hsInj').value=p.inj;$('#hsMore').value=p.more;$('#hsGoals').innerHTML=(T[L].gl||T.es.gl).map(function(x,i){return '<button aria-pressed="'+(p.g.indexOf(i)>-1)+'" data-goal="'+i+'">'+x+'</button>'}).join('')}
+function toldHTML(name){var p=PROF[name];if(p)p.p=p.p||[];if(!p||(!p.inj&&!p.g.length&&!p.p.length&&!p.more))return '<p class="small" style="margin-top:8px">'+t('fi.notold')+'</p>';return (p.inj?'<div class="hist"><div><span class="mute">'+t('fi.inj')+'</span></div></div><p style="margin-top:2px">'+p.inj.replace(/</g,'&lt;')+'</p>':'')+(p.g.length?'<p class="small" style="margin-top:12px">'+t('fi.goals')+'</p><div class="chips">'+p.g.map(function(i){return '<span>'+glab(i)+'</span>'}).join('')+'</div>':'')+(p.p.length?'<p class="small" style="margin-top:12px">'+t('fi.pref')+'</p><div class="chips">'+p.p.map(function(i){return '<span>'+(T[L].pf||T.es.pf)[i]+'</span>'}).join('')+'</div>':'')+(p.more?'<p class="small" style="margin-top:12px">'+t('fi.more')+'</p><p>'+p.more.replace(/</g,'&lt;')+'</p>':'')}
+function bsOf(name){if(!BSH[name]){var o=name==='Laura Martí'?0:(name.length%3)*6,ar=[7,6,7,5,8,7].map(function(x,i){return Math.max(1,Math.min(10,x+((name.length+i)%3)-1))});BSH[name]=[{m:4,y:26,v:24+o,a:ar.map(function(x){return Math.max(1,x-2)})},{m:7,y:26,v:32+o,a:ar.map(function(x){return Math.max(1,x-1)})},{m:10,y:26,v:40+o,a:name==='Laura Martí'?[7,6,7,5,8,7]:ar}]}return BSH[name]}
+function bsEvo(h){return h.slice(-3).map(function(x,i,a){return '<div'+(i===a.length-1?' class="now"':'')+'>'+MON[L][x.m]+' '+x.y+'<b>'+x.v+'</b></div>'}).join('')}
+function bsLvlHTML(v){var i=lvl(v),L0=LVL[i],nx=LVL[i+1],need=nx?nx[1]-v:0;return '<span class="k">'+L0[0]+' · '+L0[1]+'–'+L0[2]+'</span><p class="serif" style="font-size:24px;margin-top:4px">'+t('b.lvl')+'</p><p class="small">'+(nx?(need===1?t('b.need1'):t('b.needN').replace('{n}',need)).replace('{l}',nx[0]):t('b.max'))+'</p>'}
+var AREAS={ca:['Postura','Mobilitat','Estabilitat','Força','Respiració','Dolor i benestar'],es:['Postura','Movilidad','Estabilidad','Fuerza','Respiración','Dolor y bienestar']},AV=[7,6,7,5,8,7];
+function renderAreas(){var h=bsOf('Laura Martí'),last=h[h.length-1],AV=last.a;$('#bsNum').textContent=last.v;$('#bsLvl').innerHTML=bsLvlHTML(last.v);$('#bsEvo').innerHTML=bsEvo(h);
+$('#areas').innerHTML='<span class="k">'+t('b.areas')+'</span>'+AREAS[L].map(function(a,i){return '<div class="ar"><span>'+a+'</span><div class="bar"><i style="width:'+AV[i]*10+'%"></i></div><em>'+AV[i]+'</em></div>'}).join('');
+}
+var FAC=[['A-2026-0112','01/12/2026'],['A-2026-0098','01/11/2026'],['A-2026-0081','01/10/2026'],['A-2026-0064','01/09/2026']];
+function renderFac(){
+$('#facList').innerHTML=FAC.map(function(f){return '<div class="li"><div class="m"><b>'+t('f.mem')+' · 169,00 €</b><span>'+f[0]+' · '+f[1]+'</span></div><span class="pill ok">'+t('f.paid')+'</span><button class="btn ghost sm" data-toast="f.dlok">'+t('f.dl')+'</button></div>'}).join('');
+}
+/* ---- vista estudio ---- */
+var CLI=[['Laura Martí','Or','169 €',1,'03/2026'],['Marta R.','Plata','129 €',1,'01/2026'],['Núria P.','Platí','249 €',0,'02/2026'],['Anna G.','Coure','89 €',1,'04/2026'],['Carla S.','Or','155 €',1,'03/2026'],['Júlia V.','Plata','116 €',0,'05/2026'],['Elena F.','Or','169 €',1,'06/2026'],['Sara B.','Coure','82 €',1,'07/2026'],['Montse C.','Platí','219 €',1,'02/2026'],['Laia T.','Plata','129 €',0,'09/2026'],['Paula D.','Or','169 €',1,'10/2026'],['Clara N.','Coure','89 €',1,'11/2026']];
+var PR={flex:{Coure:89,Plata:129,Or:169,'Platí':249},six:{Coure:82,Plata:116,Or:155,'Platí':219}},TORD=['Coure','Plata','Or','Platí'];
+var TTX={ca:[['1 classe per setmana','Reformer o classe alterna'],['2 classes per setmana','Fins a 1 Reformer a la setmana'],['3 classes per setmana','Fins a 2 Reformer a la setmana'],['4 classes per setmana','Fins a 3 Reformer a la setmana']],es:[['1 clase por semana','Reformer o clase alterna'],['2 clases por semana','Hasta 1 Reformer a la semana'],['3 clases por semana','Hasta 2 Reformer a la semana'],['4 clases por semana','Hasta 3 Reformer a la semana']]};
+CLI.forEach(function(c){var pr=parseInt(c[2]);c[6]=PR.six[c[1]]===pr?'six':'flex';c[5]=c[0]==='Montse C.'?'pau':'act'});
+function setMem(c,tier,plan){c[1]=tier;c[6]=plan;c[2]=PR[plan][tier]+' €'}
+function stPill(c){return c[5]==='act'?'':'<span class="pill '+(c[5]==='pau'?'gold':'warn')+'">'+t('st.'+c[5])+'</span>'}
+function lim(){return TORD.indexOf(CLI[0][1])+1}
+var TIERN={ca:{Coure:'Coure',Plata:'Plata',Or:'Or','Platí':'Platí'},es:{Coure:'Cobre',Plata:'Plata',Or:'Oro','Platí':'Platino'}};
+var cf='all',att={},NOTES={'Laura Martí':'','Núria P.':'Molèstia a l’espatlla dreta: evitar càrrega per sobre del cap.','Júlia V.':'Prefereix les classes del matí.'},cur=null;
+function hm(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+var LOG=[{ts:'07:58',k:'att',v:{w:'Marta R.',c:'Aqua',h:'08:45'},c:'#9fbf8f'},{ts:'07:41',k:'res',v:{w:'Paula D.',c:'Aria',d:1,h:'18:45'},c:'#e9c27c'},{ts:'07:20',k:'pay',v:{w:'Clara N.',p:'89 €'},c:'#9fbf8f'},{ts:'07:05',k:'can',v:{w:'Sara B.',c:'Flow',d:2,h:'07:30'},c:'#e08a5a'},{ts:'06:52',k:'reg',v:{w:'Clara N.'},c:'#c9a36a'}];
+LOG[0].v.d=0;
+function lg(k,v,c){LOG.unshift({ts:hm(),k:k,v:v,c:c||'#e9c27c'});save()}
+function fmt(e){var tp=(T[L].lg||T.es.lg)[e.k]||'',v=e.v;return tp.replace('{w}',v.w||'').replace('{c}',v.c||'').replace('{d}',v.d!=null?DAYL[L][v.d]:'').replace('{h}',v.h||'').replace('{p}',v.p||'')}
+function logHTML(a){return a.map(function(e){return '<div style="--c:'+e.c+'"><time>'+e.ts+'</time>'+fmt(e)+'</div>'}).join('')}
+var KEY='al-demo-v6';
+function save(){store.set(KEY,JSON.stringify({SCH:SCH,occ:occ,mine:mine,CLI:CLI,att:att,LOG:LOG,NOTES:NOTES,UID:UID,BSH:BSH,PROF:PROF,REQ:REQ}))}
+(function load(){var r=store.get(KEY);if(!r)return;try{var o=JSON.parse(r);SCH=o.SCH;occ=o.occ;mine=o.mine;CLI=o.CLI;att=o.att;LOG=o.LOG;NOTES=o.NOTES;UID=o.UID;BSH=o.BSH||{};if(o.PROF)PROF=o.PROF;if(o.REQ)REQ=o.REQ}catch(e){}})();
+function renderAdm(){
+var d=SCH[TODAY],res=0,free=0;d.forEach(function(s){var o=occ[s[2]];res+=o.n;free+=o.cap-o.n});
+renderTodo();$('#kCls').textContent=d.length;$('#kRes').textContent=res;$('#kFree').textContent=free;$('#kPend').textContent=CLI.filter(function(c){return !c[3]&&c[5]==='act'}).length;
+$('#todayList').innerHTML=d.map(function(s){var k=s[2],c=cls(s[1]),o=occ[k],who=o.who.slice(0,o.n);if(mine.indexOf(k)>-1&&who.indexOf('Laura M.')<0){who[who.length-1]='Laura M.'}
+var came=who.filter(function(w){return att[k+w]}).length;
+return '<div class="card"><div class="row sb"><div class="row" style="gap:14px"><div class="big" style="font-size:32px">'+s[0]+'</div><div><b>'+c.name+'</b><div class="small">'+GN[L][c.g]+' · '+c.dur+' min</div></div></div><span class="pill '+(o.n>=o.cap?'gold':'')+'">'+o.n+' / '+o.cap+'</span></div>'+
+'<p class="small" style="margin-top:12px">'+t('a.mark')+' · '+t('a.came')+': '+came+'/'+who.length+'</p><div class="att">'+who.map(function(w){var on=!!att[k+w];return '<label class="'+(on?'si':'')+'"><input type="checkbox" data-att="'+k+'|'+w+'"'+(on?' checked':'')+'>'+w+'</label>'}).join('')+'</div></div>'}).join('');
+}
+function renderLog(){$('#logS').innerHTML=logHTML(LOG.slice(0,5));$('#logAll').innerHTML=logHTML(LOG)}
+var DONE=[['27/11','Flow','08:00'],['25/11','Essence','18:00'],['20/11','Flow','08:00'],['18/11','Aria','18:45'],['13/11','Flow','08:00']];
+function renderDone(){$('#done').innerHTML=DONE.map(function(x){return '<div><span>'+x[0]+' · <b>'+x[1]+'</b> '+x[2]+'</span><span class="pill ok">'+t('fi.came')+'</span></div>'}).join('')}
+function renderTodo(){
+var pend=CLI.filter(function(c){return !c[3]&&c[5]==='act'}).length,full=0,toMark=0;
+SCH[TODAY].forEach(function(s){var o=occ[s[2]];if(o.n>=o.cap)full++;var who=o.who.slice(0,o.n);if(o.n&&!who.some(function(w){return att[s[2]+w]}))toMark++});
+var h='';
+if(pend)h+='<button data-p="co"><span class="ic w">'+pend+'</span><span><b>'+pend+' '+t('td.pay')+'</b><span>'+t('td.payS')+'</span></span><span class="go">›</span></button>';
+if(toMark)h+='<button data-scroll="todayList"><span class="ic g">'+toMark+'</span><span><b>'+toMark+' '+t('td.att')+'</b><span>'+t('td.attS')+'</span></span><span class="go">›</span></button>';
+if(full)h+='<button data-scroll="todayList"><span class="ic o">'+full+'</span><span><b>'+full+' '+t('td.full')+'</b><span>'+t('td.fullS')+'</span></span><span class="go">›</span></button>';
+var rq='';Object.keys(REQ).forEach(function(nm){var i=-1;CLI.forEach(function(c,k){if(c[0]===nm)i=k});if(i<0)return;rq+='<div class="card gold"><div class="row sb" style="align-items:flex-start"><div><span class="k">'+t('fi.req')+' · '+nm+'</span><p class="serif" style="font-size:22px;margin-top:4px">'+reqTxt(REQ[nm])+'</p><p class="small">'+t('rq.now')+': '+TIERN[L][CLI[i][1]]+' · '+CLI[i][2]+'/'+t('c.mes')+'</p></div></div><div class="mbtns"><button class="btn sm" data-rqok="'+i+'">'+t('fi.ok')+'</button><button class="btn ghost sm" data-rqno="'+i+'">'+t('fi.no')+'</button><button class="btn ghost sm" data-fi="'+i+'">'+t('rq.see')+'</button></div></div>'});
+h=rq+h;
+if(!h)h='<button disabled><span class="ic o">✓</span><span><b>'+t('td.ok')+'</b><span>'+t('td.okS')+'</span></span></button>';
+$('#todo').innerHTML=h;
+}
+function hist(name){var r=[],seed=name.length;for(var i=0;i<6;i++){var d=28-i*3-(seed%2),ids=['flow','essence','aria','aqua','terra','ignite'],id=ids[(seed+i)%ids.length];r.push([('0'+d).slice(-2)+'/11',CL[id][0],(i+seed)%5!==3])}return r}
+function renderFi(){
+var c=cur,i=CLI.indexOf(c);if(i<0){cur=null;return}
+var ini=c[0].split(' ').map(function(x){return x[0]}).join('').slice(0,2),h=hist(c[0]),came=h.filter(function(x){return x[2]}).length;
+var nx=[];SCH.forEach(function(d,di){d.forEach(function(s){var o=occ[s[2]];if(o.who.slice(0,o.n).indexOf(c[0])>-1||(c[0]==='Laura Martí'&&mine.indexOf(s[2])>-1))nx.push(DAYL[L][di]+' · '+CL[s[1]][0]+' '+s[0])})});
+var bh=bsOf(c[0]),bl=bh[bh.length-1];
+$('#p-fi').innerHTML='<button class="back" data-p="cl">'+t('fi.back')+'</button>'+
+'<div class="fh"><span class="av">'+ini+'</span><div><h1 style="font-size:36px">'+c[0]+'</h1><span class="pill '+(c[3]?'ok':'warn')+'">'+t(c[3]?'cl.ok':'cl.pend')+'</span> '+stPill(c)+'</div></div>'+
+(REQ[c[0]]?'<div class="card gold" style="margin-top:14px"><span class="k">'+t('fi.req')+'</span><p class="serif" style="font-size:24px;margin-top:6px">'+reqTxt(REQ[c[0]])+'</p><div class="mbtns"><button class="btn sm" id="rqOk">'+t('fi.ok')+'</button><button class="btn ghost sm" id="rqNo">'+t('fi.no')+'</button></div></div>':'')+
+'<div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost sm" data-toast="fi.ex">'+t('fi.call')+'</button><button class="btn ghost sm" data-toast="fi.ex">'+t('fi.wa')+'</button><button class="btn ghost sm" data-toast="fi.ex">'+t('fi.mail')+'</button>'+(c[3]?'':'<button class="btn sm" data-pay="'+i+'">'+t('co.mark')+'</button>')+'</div>'+
+'<div class="facts"><div>'+t('fi.mem')+'<b>'+TIERN[L][c[1]]+' · '+c[2]+'</b></div><div>'+t('fi.pay')+'<b>'+t(c[3]?'co.paid':'co.pend')+'</b></div><div>'+t('fi.cls')+'<b>'+came+'</b></div><div>'+t('fi.since')+'<b>'+c[4]+'</b></div></div>'+
+'<div class="card gold" style="margin-top:12px"><div class="row sb"><span class="k">'+t('fi.mem')+'</span><span class="pill '+(c[5]==='act'?'ok':c[5]==='pau'?'gold':'warn')+'">'+t('st.'+c[5])+'</span></div>'+
+'<p class="serif" style="font-size:26px;margin-top:8px">'+TIERN[L][c[1]]+' · '+c[2]+'/'+t('c.mes')+'</p><p class="small">'+TTX[L][TORD.indexOf(c[1])][0]+' · '+t('pl.'+c[6])+'</p>'+
+'<div class="mbtns">'+(c[5]==='act'?'<button class="btn ghost sm" data-mst="pau">'+t('m.pause')+'</button><button class="btn ghost sm" data-mst="baja">'+t('m.off')+'</button>':'<button class="btn sm" data-mst="act">'+t('m.react')+'</button>')+'</div>'+
+'<p class="small" style="margin-top:14px">'+t('m.chg')+'</p><div class="sel"><select id="selT">'+TORD.map(function(x){return '<option value="'+x+'"'+(x===c[1]?' selected':'')+'>'+TIERN[L][x]+'</option>'}).join('')+'</select><select id="selP"><option value="flex"'+(c[6]==='flex'?' selected':'')+'>'+t('pl.flex')+'</option><option value="six"'+(c[6]==='six'?' selected':'')+'>'+t('pl.six')+'</option></select></div><p class="small" id="selPr" style="margin-top:8px"></p><button class="btn sm" style="margin-top:8px" id="applyMem">'+t('m.apply')+'</button></div>'+
+'<div class="grid g2" style="margin-top:12px">'+
+'<div class="card"><span class="k">'+t('fi.next')+'</span><div class="hist">'+(nx.length?nx.map(function(x){return '<div><span>'+x+'</span></div>'}).join(''):'<div><span class="mute">'+t('fi.none')+'</span></div>')+'</div></div>'+
+'<div class="card"><span class="k">'+t('fi.hist')+'</span><div class="hist">'+h.map(function(x){return '<div><span>'+x[0]+' · <b>'+x[1]+'</b></span><span class="pill '+(x[2]?'ok':'warn')+'">'+t(x[2]?'fi.came':'fi.miss')+'</span></div>'}).join('')+'</div></div>'+
+'<div class="card"><div class="row sb"><span class="k">'+t('fi.bs')+'</span><span class="pill gold">'+LVL[lvl(bl.v)][0]+'</span></div><div class="evo">'+bsEvo(bh)+'</div><button class="btn sm" style="margin-top:12px" id="newBs">'+t('bs.new')+'</button></div>'+
+'<div class="card"><span class="k">'+t('fi.fac')+'</span><div class="hist">'+['01/12/2026','01/11/2026','01/10/2026'].map(function(d,k){var paid=k>0||c[3];return '<div><span>'+d+' · '+c[2]+'</span><span class="pill '+(paid?'ok':'warn')+'">'+t(paid?'f.paid':'co.pend')+'</span></div>'}).join('')+'</div></div>'+
+'</div>'+
+'<div class="card gold" style="margin-top:12px"><span class="k">'+t('fi.told')+'</span>'+toldHTML(c[0])+'</div>'+
+'<div class="card" style="margin-top:12px"><span class="k">'+t('fi.note')+'</span><textarea id="noteTx">'+(NOTES[c[0]]||'').replace(/</g,'&lt;')+'</textarea><button class="btn sm" style="margin-top:10px" id="saveNote">'+t('fi.save')+'</button></div>';
+}
+function selPrice(){var a=$('#selT'),b=$('#selP');if(a&&b)$('#selPr').textContent=TIERN[L][a.value]+' · '+t('pl.'+b.value)+' · '+PR[b.value][a.value]+' €/'+t('c.mes')}
+function rqPrice(){var a=$('#rqT'),b=$('#rqP');if(a&&b)$('#rqPr').textContent=TIERN[L][a.value]+' · '+t('pl.'+b.value)+' · '+PR[b.value][a.value]+' €/'+t('c.mes')}
+function refreshAll(){renderMem();renderNext();renderCli();renderPay();renderAdm();renderLog();if(cur){renderFi();selPrice()}save()}
+function setSt(st){cur[5]=st;lg(st==='pau'?'mpau':st==='act'?'mact':'mbaja',{w:cur[0]},st==='act'?'#9fbf8f':st==='pau'?'#c9a36a':'#e08a5a');refreshAll();toast(cur[0]+' · '+t('st.'+st))}
+function help(){var msg=encodeURIComponent(t('h.msg'));sheet('<span class="k">Alchemy Estudio</span><h3>'+t('h.t')+'</h3><p style="color:var(--sand)">'+t('h.p')+'</p><div class="acts" style="flex-direction:column"><a class="btn" style="background:#25d366;color:#08140c" target="_blank" rel="noopener" href="https://wa.me/34609177596?text='+msg+'">'+t('h.wa')+'</a><a class="btn ghost" href="tel:+34609177596">'+t('h.call')+' · 609 177 596</a><button class="btn ghost" data-close>'+t('r.no')+'</button></div>')}
+function renderCli(){
+$('#cfilt').innerHTML=[['all','cl.all'],['ok','cl.ok'],['pend','cl.pend'],['rq','cl.rq'],['pau','cl.pau'],['baja','cl.baja']].map(function(f){return '<button aria-pressed="'+(cf===f[0])+'" data-cf="'+f[0]+'">'+t(f[1])+'</button>'}).join('');
+var q=($('#q').value||'').toLowerCase();
+var r=CLI.filter(function(c){return (cf==='all'||(cf==='rq'&&REQ[c[0]])||(cf==='ok'?c[3]&&c[5]==='act':cf==='pend'?!c[3]&&c[5]==='act':c[5]===cf))&&c[0].toLowerCase().indexOf(q)>-1});
+$('#cliList').innerHTML=r.length?r.map(function(c){var ini=c[0].split(' ').map(function(x){return x[0]}).join('').slice(0,2);return '<div class="li tap" data-fi="'+CLI.indexOf(c)+'" role="button" tabindex="0"><span class="av" style="width:36px;height:36px">'+ini+'</span><div class="m"><b>'+c[0]+'</b><span>'+TIERN[L][c[1]]+' · '+c[2]+'/'+t('c.mes')+' · '+t('cl.since')+' '+c[4]+'</span></div><span class="pill '+(c[3]?'ok':'warn')+'">'+t(c[3]?'cl.ok':'cl.pend')+'</span>'+stPill(c)+(REQ[c[0]]?'<span class="pill gold">'+t('rq.pend')+'</span>':'')+'<span class="chev">›</span></div>'}).join(''):'<div class="empty">—</div>';
+}
+function renderPay(){
+var r=CLI.filter(function(c){return c[5]==='act'}).sort(function(a,b){return a[3]-b[3]});
+$('#payList').innerHTML=r.map(function(c){var i=CLI.indexOf(c);return '<div class="li"><div class="m tap" data-fi="'+i+'" role="button" tabindex="0" style="cursor:pointer"><b>'+c[0]+' ›</b><span>'+TIERN[L][c[1]]+' · '+c[2]+'</span></div>'+(c[3]?'<span class="pill ok">'+t('co.paid')+'</span>':'<span class="pill warn">'+t('co.pend')+'</span><button class="btn ghost sm" data-remind="'+c[0]+'">'+t('co.remind')+'</button><button class="btn sm" data-pay="'+i+'">'+t('co.mark')+'</button>')+'</div>'}).join('');
+}
+function renderADays(){$('#adays').innerHTML=DAYS[L].map(function(d,i){return '<button aria-pressed="'+(i===dayA)+'" data-aday="'+i+'">'+d+'<b>'+DNUM[i]+'</b></button>'}).join('')}
+function renderAList(){
+$('#aList').innerHTML=SCH[dayA].map(function(s,j){var c=cls(s[1]),o=occ[s[2]]||{n:0,cap:c.cap};return '<div class="li cls"><div class="t">'+s[0]+'</div><div><div class="row" style="gap:8px"><span class="dot" style="background:'+HCOL[c.g]+'"></span><span class="n">'+c.name+'</span></div><div class="d">'+GN[L][c.g]+' · '+c.dur+' min · '+o.n+'/'+o.cap+'</div></div><button class="btn ghost sm" data-del="'+j+'">'+t('ho.del')+'</button></div>'}).join('')||'<div class="empty">—</div>';
+}
+/* ---- navegación ---- */
+var mode='cli',logged=false;
+function show(){
+$$('.view').forEach(function(v){v.classList.remove('on')});
+if(mode==='cli'&&!logged){$('#v-login').classList.add('on');$('#tabsCli').hidden=true;$('#tabsAdm').hidden=true}
+else{$('#v-'+mode).classList.add('on');$('#tabsCli').hidden=mode!=='cli';$('#tabsAdm').hidden=mode!=='adm'}
+$('#wa').hidden=mode!=='cli';
+scrollTo(0,0);
+}
+function pane(p){
+var v=mode==='cli'?'#v-cli':'#v-adm',tb=mode==='cli'?'#tabsCli':'#tabsAdm';
+$$(v+' .pane').forEach(function(x){x.hidden=x.id!=='p-'+p});
+var tp=p==='fi'?'cl':p==='rg'?'hoy':p;$$(tb+' button').forEach(function(b){b.setAttribute('aria-current',b.dataset.p===tp)});
+if(p==='bs'){renderAreas();var hv=bsOf('Laura Martí');$('#arc').style.strokeDashoffset=326.7;setTimeout(function(){$('#arc').style.strokeDashoffset=326.7*(1-hv[hv.length-1].v/100)},60)}
+scrollTo(0,0);
+}
+var tt;function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2200)}
+function sheet(html){$('#sheet').innerHTML=html;$('#mask').classList.add('on')}
+function close(){$('#mask').classList.remove('on')}
+$('#mask').addEventListener('click',function(e){if(e.target.id==='mask')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('click',function(e){
+var fi=e.target.closest('[data-fi]');if(fi&&!e.target.closest('button')){cur=CLI[+fi.dataset.fi];renderFi();selPrice();pane('fi');return}
+var b=e.target.closest('button,a');if(!b)return;
+if(b.matches('a[href="#"]')){e.preventDefault();if(b.dataset.help===undefined)return}
+var d=b.dataset;
+if(d.m){mode=d.m;$$('#modo button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});show();if(mode==='adm')pane('hoy');return}
+if(d.l){L=d.l;store.set('al-demo-l',L);render();return}
+if(b.id==='go'){logged=true;show();pane('ini');return}
+if(b.id==='out'){logged=false;show();return}
+if(d.p){pane(d.p);return}
+if(d.goto){pane(d.goto);return}
+if(d.day){dayC=+d.day;renderDays();renderCls();return}
+if(d.aday){dayA=+d.aday;renderADays();renderAList();return}
+if(d.book){if(CLI[0][5]!=='act'){toast(t(CLI[0][5]==='pau'?'m.pausedC':'m.offC'));return}if(mine.length>=lim()){toast(t('r.limit').replace('3',lim()));return}var x=key2(d.book),c=cls(x.slot[1]);
+sheet('<span class="k">'+DAYL[L][x.d]+' '+DNUM[x.d]+' · '+x.slot[0]+'</span><h3>'+c.name+'</h3><p class="small">'+GN[L][c.g]+' · '+c.dur+' min</p><p style="margin-top:12px;color:var(--sand)">'+t('r.confP')+'</p><div class="acts"><button class="btn ghost" data-close>'+t('r.no')+'</button><button class="btn" data-ok="'+d.book+'">'+t('r.yes')+'</button></div>');return}
+if(d.ok!==undefined&&d.ok){mine.push(d.ok);occ[d.ok].n++;(function(x){lg('res',{w:'Laura Martí',c:CL[x.slot[1]][0],d:x.d,h:x.slot[0]})})(key2(d.ok));close();renderCls();renderMine();renderNext();renderAdm();toast(t('r.ok'));return}
+if(d.close!==undefined){close();return}
+if(d.cancel){(function(x){lg('can',{w:'Laura Martí',c:CL[x.slot[1]][0],d:x.d,h:x.slot[0]},'#e08a5a')})(key2(d.cancel));mine.splice(mine.indexOf(d.cancel),1);occ[d.cancel].n--;save();renderCls();renderMine();renderNext();renderAdm();toast(t('r.cancelled'));return}
+if(d.toast){toast(t(d.toast));return}
+if(d.cf){cf=d.cf;renderCli();return}
+if(d.mst){var cc=cur;if(d.mst==='baja'){sheet('<span class="k">'+cc[0]+'</span><h3>'+t('m.offT')+'</h3><p style="color:var(--sand)">'+t('m.offP')+'</p><div class="acts"><button class="btn ghost" data-close>'+t('r.no')+'</button><button class="btn" data-mst2="baja">'+t('m.yesOff')+'</button></div>');return}
+setSt(d.mst);return}
+if(d.mst2){close();setSt(d.mst2);return}
+if(b.id==='rqOpen'){var c0=CLI[0];sheet('<span class="k">'+t('c.mem')+'</span><h3>'+t('rq.t')+'</h3><p class="small">'+t('rq.p')+'</p><div class="chips" id="rqK"><button aria-pressed="true" data-rk="chg">'+t('rq.o1')+'</button><button aria-pressed="false" data-rk="pau">'+t('rq.o2')+'</button><button aria-pressed="false" data-rk="baja">'+t('rq.o3')+'</button></div><div id="rqChg"><div class="sel"><select id="rqT">'+TORD.map(function(x){return '<option value="'+x+'"'+(x===c0[1]?' selected':'')+'>'+TIERN[L][x]+' · '+TTX[L][TORD.indexOf(x)][0]+'</option>'}).join('')+'</select><select id="rqP"><option value="flex"'+(c0[6]==='flex'?' selected':'')+'>'+t('pl.flex')+'</option><option value="six"'+(c0[6]==='six'?' selected':'')+'>'+t('pl.six')+'</option></select></div><p class="small" id="rqPr" style="margin-top:8px"></p></div><p class="small" style="margin-top:8px">'+t('rq.rule')+'</p><div class="acts"><button class="btn ghost" data-close>'+t('r.no')+'</button><button class="btn" id="rqSend">'+t('rq.send')+'</button></div>');rqPrice();return}
+if(d.rk){$$('#rqK button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#rqChg').hidden=d.rk!=='chg';return}
+if(b.id==='rqSend'){var k=$('#rqK [aria-pressed=true]').dataset.rk,r={k:k};if(k==='chg'){r.tier=$('#rqT').value;r.plan=$('#rqP').value}REQ['Laura Martí']=r;close();lg('rq',{w:'Laura Martí',p:reqTxt(r)},'#c9a36a');refreshAll();toast(t('rq.sent'));return}
+if(b.id==='rqCancel'){delete REQ['Laura Martí'];refreshAll();toast(t('rq.cancelled'));return}
+if(d.reqgo){if(Object.keys(REQ).length===1){var nm=Object.keys(REQ)[0];cur=CLI.filter(function(c){return c[0]===nm})[0];renderFi();selPrice();pane('fi')}else{cf='rq';renderCli();pane('cl')}return}
+if(d.fi!==undefined){cur=CLI[+d.fi];renderFi();selPrice();pane('fi');return}
+if(d.rqok||d.rqno){cur=CLI[+(d.rqok||d.rqno)];if(d.rqok){var r2=REQ[cur[0]];if(r2.k==='chg')setMem(cur,r2.tier,r2.plan);else cur[5]=r2.k;lg('rqok',{w:cur[0],p:reqTxt(r2)},'#9fbf8f');delete REQ[cur[0]];refreshAll();toast(t('fi.reqOk'))}else{delete REQ[cur[0]];lg('rqno',{w:cur[0]},'#e08a5a');refreshAll();toast(t('fi.reqNo'))}cur=null;return}
+if(b.id==='rqOk'){var rr=REQ[cur[0]];if(rr.k==='chg')setMem(cur,rr.tier,rr.plan);else cur[5]=rr.k;lg('rqok',{w:cur[0],p:reqTxt(rr)},'#9fbf8f');delete REQ[cur[0]];refreshAll();toast(t('fi.reqOk'));return}
+if(b.id==='rqNo'){delete REQ[cur[0]];lg('rqno',{w:cur[0]},'#e08a5a');refreshAll();toast(t('fi.reqNo'));return}
+if(d.pf!==undefined){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+if(d.goal!==undefined){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
+if(b.id==='saveProf'){PROF['Laura Martí']={inj:$('#hsInj').value.trim(),g:$$('#hsGoals [aria-pressed=true]').map(function(x){return +x.dataset.goal}),p:$$('#hsPref [aria-pressed=true]').map(function(x){return +x.dataset.pf}),more:$('#hsMore').value.trim()};lg('prof',{w:'Laura Martí'},'#c9a36a');renderLog();if(cur)renderFi();toast(t('hs.saved'));return}
+if(b.id==='newBs'){var lb=bsOf(cur[0]),la=lb[lb.length-1];sheet('<span class="k">'+cur[0]+'</span><h3>'+t('bs.t')+'</h3><p class="small">'+t('bs.p')+'</p>'+AREAS[L].map(function(a,i){return '<div class="ar"><span>'+a+'</span><input type="range" min="0" max="10" step="1" value="'+la.a[i]+'" data-bsa="'+i+'" style="accent-color:#e9c27c"><em id="bsv'+i+'">'+la.a[i]+'</em></div>'}).join('')+'<label class="field"><span>'+t('bs.tot')+'</span><input id="bsTot" type="number" min="0" max="100" value="'+la.v+'" inputmode="numeric"></label><p class="small">'+t('bs.how')+'</p><div class="acts"><button class="btn ghost" data-close>'+t('r.no')+'</button><button class="btn" id="saveBs">'+t('bs.save')+'</button></div>');return}
+if(b.id==='saveBs'){var v=Math.max(0,Math.min(100,parseInt($('#bsTot').value,10)||0)),ar=$$('[data-bsa]').map(function(x){return +x.value}),h=bsOf(cur[0]);h.push({m:11,y:26,v:v,a:ar});close();lg('bs',{w:cur[0],p:v+' · '+LVL[lvl(v)][0]},'#e9c27c');refreshAll();renderAreas();renderNext();toast(t('bs.saved'));return}
+if(b.id==='applyMem'){var nt=$('#selT').value,np=$('#selP').value;setMem(cur,nt,np);lg('mchg',{w:cur[0],p:TIERN[L][nt]+' · '+cur[2]},'#c9a36a');refreshAll();toast('✓ '+cur[0]+' · '+TIERN[L][nt]+' · '+cur[2]+'/'+t('c.mes'));return}
+if(d.help!==undefined){help();e.preventDefault();return}
+if(d.scroll){var el=document.getElementById(d.scroll);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+if(b.id==='saveNote'){NOTES[cur[0]]=$('#noteTx').value;lg('note',{w:cur[0]},'#c9a36a');renderLog();toast(t('fi.saved'));return}
+if(b.id==='reset'){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}
+if(d.pay){CLI[+d.pay][3]=1;lg('pay',{w:CLI[+d.pay][0],p:CLI[+d.pay][2]},'#9fbf8f');renderPay();renderCli();renderAdm();renderLog();if(cur)renderFi();toast(t('co.marked'));return}
+if(d.remind!==undefined){lg('rem',{w:d.remind},'#c9a36a');renderLog();toast(t('co.sent'));return}
+if(d.del){var gs=SCH[dayA][+d.del];lg('del',{c:CL[gs[1]][0],d:dayA,h:gs[0]},'#e08a5a');var gone=gs[2];SCH[dayA].splice(+d.del,1);if(mine.indexOf(gone)>-1)mine.splice(mine.indexOf(gone),1);renderCls();renderMine();renderNext();renderAdm();save();renderAList();toast(t('ho.deleted'));return}
+if(b.id==='addCls'){var ids=Object.keys(CL),id=ids[(SCH[dayA].length*3+dayA)%ids.length],hs=['10:00','11:00','16:30','20:00'],h=hs[SCH[dayA].length%hs.length];var nu='s'+(UID++);SCH[dayA].push([h,id,nu]);SCH[dayA].sort(function(a,b){return a[0]<b[0]?-1:1});occ[nu]={n:0,cap:CL[id][3],who:PEOPLE.slice(0,CL[id][3])};lg('add',{c:CL[id][0],d:dayA,h:h});renderAList();renderCls();renderAdm();toast(t('ho.added'));return}
+});
+document.addEventListener('change',function(e){var a=e.target.dataset.att;if(a){var p=a.split('|');att[p[0]+p[1]]=e.target.checked;if(e.target.checked){var x=key2(p[0]);lg('att',{w:p[1],c:CL[x.slot[1]][0],h:x.slot[0]},'#9fbf8f')}else save();renderAdm();renderLog()}});
+document.addEventListener('change',function(e){if(e.target.id==='selT'||e.target.id==='selP')selPrice();if(e.target.id==='rqT'||e.target.id==='rqP')rqPrice()});
+document.addEventListener('input',function(e){var i=e.target.dataset&&e.target.dataset.bsa;if(i!==undefined)$('#bsv'+i).textContent=e.target.value});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'){var fi=e.target.closest&&e.target.closest('[data-fi]');if(fi){cur=CLI[+fi.dataset.fi];renderFi();pane('fi')}}});
+$('#q').addEventListener('input',renderCli);
+render();show();
+})();
+</script>
+</body>
+</html>
